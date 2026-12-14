@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#042907">
-<title>גשם בבארי · 80 עונות של מדידות גשם בקיבוץ בארי</title>
+<title>גשם בבארי · מדידות הגשם בקיבוץ בארי</title>
 <style>
 /*FONTS*/
 :root{
@@ -349,7 +349,7 @@ footer img{width:100%;height:auto;border-radius:18px;display:block}
     <svg id="furrows" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"></svg>
     <div class="wrap">
       <h1>גשם בבארי</h1>
-      <p class="sub">יומן הגשמים של קיבוץ בארי. 80 עונות, מסתיו 1946 ועד חורף 2025/26, חודש אחרי חודש.</p>
+      <p class="sub" id="sub"></p>
       <div class="stats" id="stats"></div>
     </div>
   </div>
@@ -357,7 +357,7 @@ footer img{width:100%;height:auto;border-radius:18px;display:block}
 
 <section id="onot" class="sec">
   <div class="wrap">
-    <h2>80 עונות, עמוד גשם לכל עונה</h2>
+    <h2><span id="nseasons"></span> עונות, עמוד גשם לכל עונה</h2>
     <p class="lead">כל עמוד יורד מהענן. ככל שהוא ארוך וכהה יותר, העונה הייתה גשומה יותר. עונות שחונות מאוד נצבעות בצבע הקש. המספרים בצד הם מילימטרים, והזמן מתקדם מימין לשמאל.</p>
     <div class="readout" id="readout" aria-live="polite"></div>
     <div class="chartbox">
@@ -454,7 +454,9 @@ const RAW=/*DATA*/;
 const MONTHS=['אוקטובר','נובמבר','דצמבר','ינואר','פברואר','מרץ','אפריל','מאי','יוני'];
 const MSHORT=['אוק׳','נוב׳','דצמ׳','ינו׳','פבר׳','מרץ','אפר׳','מאי','יוני'];
 const M1=['א','נ','ד','י','פ','מ','א','מ','י'];
-const PARTIAL={2023:'בטבלה רשומים רק מרץ, אפריל ומאי 2024. אוקטובר עד פברואר ללא מדידה. ממרץ 2024 המדידה אלקטרונית, מתחנה על גג חדר האוכל, ומגובה במדידה ידנית.',2025:'העונה האחרונה בטבלה. נרשמו נובמבר ודצמבר 2025 בלבד.'};
+/* the last season is partial while it is still running (until the end of June) */
+const NOW=new Date(),LASTY=RAW[RAW.length-1][0];
+const PARTIAL=NOW<new Date(LASTY+1,6,1)?{[LASTY]:1}:{};
 const D=RAW.map(([y,h,m,t],i)=>({i,y,h,m,t,lab:y+'/'+String((y+1)%100).padStart(2,'0'),part:y in PARTIAL,nah:!m}));
 const byY=new Map(D.map(d=>[d.y,d]));
 const $=s=>document.querySelector(s);
@@ -483,6 +485,8 @@ const ratioTxt=d=>{const r=d.t/AVG;if(r>=1.95)return'פי '+r.toFixed(1)+' מה�
   s+=`<path d="M0 0h1200v26H0z" fill="#46763d"/><path d="M700 26c-40 150-330 250-380 574h150c20-300 250-430 262-574z" fill="#e1e5c3" opacity=".9"/>`;
   for(let k=0;k<46;k++)s+=`<circle cx="${(rnd()*1200).toFixed(0)}" cy="${(60+rnd()*530).toFixed(0)}" r="${(2+rnd()*3).toFixed(1)}" fill="#e1e5c3" opacity=".75"/>`;
   $('#furrows').innerHTML=s;
+  $('#nseasons').textContent=D.length;document.title=`גשם בבארי · ${D.length} עונות של מדידות גשם בקיבוץ בארי`;
+  $('#sub').textContent=`יומן הגשמים של קיבוץ בארי. ${D.length} עונות, מסתיו ${D[0].y} ועד חורף ${D[D.length-1].lab}, חודש אחרי חודש.`;
   const wet=RANK[0],dry=RANK[RANK.length-1];
   $('#stats').innerHTML=
    `<div class="stat"><span class="num">${D.length}</span><span class="u">עונות</span><p>מ־${D[0].lab} ועד ${D[D.length-1].lab}</p></div>`+
@@ -558,7 +562,7 @@ function renderDetail(d){
     if(d.rank===1)tags+=`<span class="tag">שיא כל הזמנים</span>`;if(d.rank===FULL.length)tags+=`<span class="tag dry">השחונה ביותר</span>`}
   if(d.nah)tags+=`<span class="tag note">נמדד בנאחביר</span>`;
   let txt='';
-  if(d.part)txt=PARTIAL[d.y];
+  if(d.part){const got=MONTHS.filter((_,k)=>d.m&&d.m[k]!=null);txt='העונה עדיין בעיצומה, ולכן היא לא נכללת בממוצע ובשיאים.'+(got.length?' נרשמו עד כה: '+got.join(', ')+'.':'')}
   else if(d.nah)txt='בטבלה רשום רק הסך העונתי, עם הציון "נאחביר", נקודת ההתיישבות הראשונה של בארי. אין פירוט חודשי.';
   else{let k=0;d.m.forEach((v,j)=>{if((v||0)>(d.m[k]||0))k=j});const diff=d.t-AVG;
     txt=`${diff>=0?f1(Math.round(diff*10)/10)+' '+mm+' מעל':f1(Math.round(-diff*10)/10)+' '+mm+' מתחת'} לממוצע הרב־שנתי. החודש הגשום היה ${MONTHS[k]} ${calY(d,k)}, עם ${f1(d.m[k])} ${mm}, שהם ${Math.round(d.m[k]/d.t*100)}% מגשמי העונה.`}
@@ -678,11 +682,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b
 
 /* ---------- about ---------- */
 $('#about').innerHTML=[
- `המקור: "טבלת גשמים בארי", ${D.length} עונות גשם מאוקטובר עד יוני, מ־${D[0].lab} ועד ${D[D.length-1].lab}. כל הערכים במילימטרים.`,
+ `המקורות: "טבלת גשמים בארי", ורישום המדידות היומי באתר הקיבוץ. ${D.length} עונות גשם מאוקטובר עד יוני, מ־${D[0].lab} ועד ${D[D.length-1].lab}. כל הערכים במילימטרים.`,
  `בשלוש העונות הראשונות רשום בטבלה רק הסך העונתי, עם הציון "נאחביר". הפירוט החודשי מתחיל ב־1949/50.`,
- `הממוצע באתר, ${AVG.toFixed(1)} ${mm}, מחושב על ${FULL.length} העונות המלאות. בטבלת המקור רשום ממוצע ${AVG_SHEET.toFixed(1)} ${mm}, שכולל גם את שתי העונות החלקיות: 2023/24 ו־2025/26.`,
- `ממוצעי החודשים מחושבים על ${MFULL.length} העונות המלאות שיש להן רישום חודשי. תא ריק בטבלה נספר כאפס בסכום, כמו בטבלת המקור, ומוצג באתר כ"אין רישום".`,
- `שלוש שגיאות הקלדה בתוויות השנים תוקנו: בשכ"ט (תשכ"ט), 1193-4 (1993/94) ו־1001-2 (2001/02). המספרים עצמם לא שונו.`
+ `חודש שמופיע רק באחד המקורות נלקח ממנו. כשחודש מופיע בשניהם והערכים שונים, נלקח הגדול מביניהם. גשם של ספטמבר מצורף לאוקטובר של אותה עונה.`,
+ `הממוצע, ${AVG.toFixed(1)} ${mm}, מחושב על ${FULL.length} העונות המלאות. עונה שעדיין בעיצומה לא נכללת בממוצע ובשיאים עד סוף יוני.`,
+ `ממוצעי החודשים מחושבים על ${MFULL.length} העונות המלאות שיש להן רישום חודשי. תא ריק נספר כאפס בסכום, ומוצג באתר כ"אין רישום".`,
+ `שלוש שגיאות הקלדה בתוויות השנים בטבלה תוקנו: בשכ"ט (תשכ"ט), 1193-4 (1993/94) ו־1001-2 (2001/02). המספרים עצמם לא שונו.`
 ].map(t=>`<li>${t}</li>`).join('');
 
 /* ---------- search ---------- */

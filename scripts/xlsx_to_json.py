@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Converts data/rain-source.xlsx to data/rain.json and verifies it.
+"""Converts data/rain-source.xlsx to data/rain-xlsx.json, verifies it, and re-merges data/rain.json.
 Usage: python3 scripts/xlsx_to_json.py   (needs: pip install openpyxl)
-Row format in rain.json: [season start year, Hebrew year, [Oct..Jun] or null, season total].
+Row format: [season start year, Hebrew year, [Oct..Jun] or null, season total].
 Blank cells stay null (no record). Stops with an error if a row's months do not sum to its total."""
 import json, pathlib, re, openpyxl
+import rainlib
 R = pathlib.Path(__file__).resolve().parent.parent
 ws = openpyxl.load_workbook(R / "data/rain-source.xlsx", data_only=True).active
 FIRST = 1946
@@ -24,5 +25,6 @@ for i, r in enumerate(ws.iter_rows(min_row=3, values_only=True)):
         s = round(sum(v for v in months if v is not None), 1)
         assert abs(s - total) < 0.05, f"{label}: months sum {s} != total {total}"
     rows.append([start, heb, months if has else None, total])
-(R / "data/rain.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+rainlib.XLSX_JSON.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print(len(rows), "seasons written,", rows[0][0], "to", rows[-1][0])
+rainlib.merge()
