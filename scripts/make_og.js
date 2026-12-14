@@ -8,7 +8,7 @@ const path = require('path');
   const p = await b.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   await p.goto('file://' + path.join(root, 'index.html'));
   await p.addStyleTag({ content: `
-    .top,.totop,#stats,main>section:not(#hero),footer{display:none!important}
+    .top,.totop,#stats,#now,main>section:not(#hero),footer{display:none!important}
     html,body{height:630px;overflow:hidden}
     #hero{height:630px;display:flex;flex-direction:column}
     .sky{height:330px!important;min-height:0!important;flex:none}
