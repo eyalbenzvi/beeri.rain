@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#042907">
+<title>גשם בבארי · 80 עונות של מדידות גשם בקיבוץ בארי</title>
+<style>
+/*FONTS*/
+:root{
+  --ink:#042907; --forest:#1d4a22; --green:#46763d; --leaf:#87af73; --mist:#b5d0a0;
+  --cream:#e1e5c3; --paper:#f5f6e4; --straw:#d9b23c; --white:#fff;
+  --c1:#d9b23c; --c2:#c9cf7a; --c3:#87af73; --c4:#46763d; --c5:#042907;
+  --disp:"Fredoka","Assistant","Arial Hebrew",Arial,sans-serif;
+  --text:"Assistant","Arial Hebrew",Arial,sans-serif;
+  --r:22px; --topH:104px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--text);font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.num{font-family:var(--disp);font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+section{scroll-margin-top:var(--topH);position:relative}
+:focus-visible{outline:3px solid var(--straw);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--cream)}
+.top .row{display:flex;align-items:center;gap:12px;padding:10px 0 8px}
+.brand{font-family:var(--disp);font-weight:700;font-size:22px;color:var(--cream);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand svg{width:22px;height:26px;flex:none}
+.search{position:relative;flex:1;max-width:360px;margin-inline-start:auto}
+.search input{width:100%;height:42px;border-radius:99px;border:2px solid var(--green);background:#0d3a13;color:var(--cream);padding:0 44px 0 16px;font-size:16px}
+.search input::placeholder{color:#9db993}
+.search svg{position:absolute;right:14px;top:11px;width:20px;height:20px;pointer-events:none}
+.results{position:absolute;top:48px;right:0;left:0;background:var(--paper);color:var(--ink);border-radius:16px;box-shadow:0 12px 30px rgba(4,41,7,.35);overflow:hidden;display:none;max-height:60vh;overflow-y:auto}
+.results.open{display:block}
+.results button{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:baseline;padding:12px 16px;background:none;border:0;border-bottom:1px solid var(--cream);text-align:right}
+.results button:hover,.results button.act{background:var(--cream)}
+.results .none{padding:14px 16px;color:var(--green)}
+.results small{color:var(--green);font-size:14px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;color:var(--cream);text-decoration:none;font-weight:700;font-size:15px;padding:6px 14px;border-radius:99px;background:#0d3a13;border:2px solid transparent;white-space:nowrap}
+.chips a.on{background:var(--cream);color:var(--ink)}
+@media(min-width:900px){
+  :root{--topH:64px}
+  .top .wrap{display:flex;align-items:center;gap:22px}
+  .top .row{flex:none;order:1;padding:10px 0}
+  .chips{order:2;padding:0;flex:1}
+  .search{order:3;width:210px;flex:none}
+  .chips a{padding:6px 12px}
+  .top .row{display:contents}
+  .top .wrap{padding-top:10px;padding-bottom:10px}
+}
+
+/* ---------- hero ---------- */
+#hero{background:var(--white);overflow:hidden}
+.sky{position:relative;height:min(32vh,300px);min-height:200px;overflow:hidden}
+@media(min-width:800px){.sky{height:min(46vh,400px);min-height:280px}}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.cloud{position:absolute;top:0;left:0;width:100%;height:74px}
+.skyline{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:max(100%,760px);height:auto;display:block}
+.field{position:relative;background:var(--leaf);padding:26px 0 44px;overflow:hidden}
+.field>svg{position:absolute;inset:0;width:100%;height:100%}
+.field .wrap{position:relative}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(64px,17vw,190px);line-height:.9;letter-spacing:-.01em;color:var(--ink)}
+.sub{font-family:var(--disp);font-weight:500;font-size:clamp(18px,3.2vw,28px);margin-top:14px;max-width:26em;line-height:1.3}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.stat{background:var(--ink);color:var(--cream);border-radius:var(--r);padding:14px 16px 12px;border:0;text-align:right;display:block}
+.stat .num{font-size:clamp(34px,7vw,56px);line-height:1;color:var(--white)}
+.stat .u{font-family:var(--disp);font-weight:500;font-size:16px;margin-inline-start:4px}
+.stat p{font-size:15px;line-height:1.3;margin-top:6px;color:var(--mist)}
+.stat.light{background:var(--cream);color:var(--ink)}
+.stat.light .num{color:var(--ink)} .stat.light p{color:var(--forest)}
+button.stat:hover{transform:translateY(-2px)} button.stat{transition:transform .15s}
+@media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr);gap:14px}}
+
+/* ---------- section heads ---------- */
+.sec{padding:54px 0 60px}
+.sec h2{font-family:var(--disp);font-weight:700;font-size:clamp(34px,6.4vw,60px);line-height:1.02}
+.sec .lead{font-size:19px;max-width:38em;margin-top:10px}
+.dark{background:var(--ink);color:var(--cream)}
+.dark h2{color:var(--white)}
+.mid{background:var(--leaf)}
+.creamy{background:var(--cream)}
+
+/* ---------- all seasons chart ---------- */
+.readout{margin-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;min-height:54px}
+.readout .big{font-size:40px;line-height:1}
+.readout .ry{font-family:var(--disp);font-weight:700;font-size:22px}
+.readout .cmp{font-weight:700;color:var(--green)}
+.chartbox{margin-top:8px;background:var(--white);border-radius:var(--r);padding:0 0 34px;position:relative;overflow:hidden;border:3px solid var(--ink)}
+.cloudband{display:block;width:100%;height:40px}
+.plot{position:relative;height:300px;margin:0 46px 0 10px;touch-action:pan-y}
+@media(min-width:800px){.plot{height:420px;margin:0 64px 0 22px}}
+.bars{position:absolute;inset:0;display:flex;align-items:flex-start;gap:1px}
+.bar{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;position:relative}
+.bar i{position:absolute;top:0;left:0;right:0;height:0;border-radius:0 0 99px 99px;background:var(--c3);transition:height .7s cubic-bezier(.2,.7,.2,1)}
+.bars.in .bar i{height:var(--h)}
+.bar.c1 i{background:var(--c1)}.bar.c2 i{background:var(--c2)}.bar.c3 i{background:var(--c3)}.bar.c4 i{background:var(--c4)}.bar.c5 i{background:var(--c5)}
+.bar.part i{background:repeating-linear-gradient(45deg,var(--leaf) 0 2px,var(--white) 2px 4px);outline:1px solid var(--leaf);outline-offset:-1px}
+.bar.hov::before{content:"";position:absolute;inset:0 -1px;background:rgba(135,175,115,.2)}
+.bar.sel i{box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--straw);z-index:1}
+.bar.sel::after{content:"";position:absolute;bottom:-14px;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom-color:var(--straw)}
+.grid{position:absolute;left:0;right:0;border-top:1px solid rgba(4,41,7,.16);pointer-events:none;z-index:2}
+.grid span{position:absolute;right:-40px;width:36px;text-align:center;top:-10px;font-family:var(--disp);font-size:13px;font-weight:500;color:var(--green)}
+@media(min-width:800px){.grid span{right:-52px;width:44px;font-size:15px}}
+.avg{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);pointer-events:none;z-index:3}
+.avg span{position:absolute;right:-42px;width:40px;text-align:center;top:-12px;background:var(--ink);color:var(--cream);font-family:var(--disp);font-size:13px;font-weight:700;padding:1px 0;border-radius:99px}
+@media(min-width:800px){.avg span{right:-56px;width:50px;font-size:15px}}
+.peak{position:absolute;font-family:var(--disp);font-weight:700;font-size:13px;transform:translateX(50%);pointer-events:none;white-space:nowrap;margin-top:3px}
+.axis{position:absolute;left:10px;right:46px;bottom:6px;height:22px}
+@media(min-width:800px){.axis{left:22px;right:64px}}
+.axis span{position:absolute;transform:translateX(50%);font-family:var(--disp);font-weight:500;font-size:13px;color:var(--forest)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:15px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:20px;border-radius:0 0 99px 99px;display:block}
+.hint{font-size:15px;color:var(--green);margin-top:10px;font-weight:700}
+
+/* ---------- season detail ---------- */
+.pick{display:flex;align-items:center;gap:8px;margin-top:22px}
+.pick button{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--leaf);background:none;color:var(--cream);font-size:24px;line-height:1;font-family:var(--disp)}
+.pick button:hover:not(:disabled){background:var(--green)}
+.pick button:disabled{opacity:.3;cursor:default}
+.pick select{flex:1;min-width:0;height:52px;border-radius:99px;border:2px solid var(--leaf);background:#0d3a13;color:var(--white);padding:0 18px;font-family:var(--disp);font-weight:700;font-size:20px;appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center}
+.dgrid{display:grid;gap:18px;margin-top:20px}
+@media(min-width:900px){.dgrid{grid-template-columns:1.05fr 1.6fr;align-items:stretch}}
+.card{border-radius:var(--r);padding:20px}
+.dsum{background:var(--cream);color:var(--ink);display:flex;flex-direction:column}
+.dsum .heb{font-family:var(--disp);font-weight:500;font-size:20px;color:var(--green)}
+.dsum .tot{font-size:clamp(64px,15vw,104px);line-height:.95;margin-top:4px}
+.dsum .tot+span{font-family:var(--disp);font-weight:700;font-size:24px;margin-inline-start:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tag{background:var(--ink);color:var(--cream);border-radius:99px;padding:4px 12px;font-weight:700;font-size:15px}
+.tag.dry{background:var(--straw);color:var(--ink)} .tag.note{background:var(--white);color:var(--ink);border:2px solid var(--ink)}
+.dsum p{font-size:17px}
+.bike{margin-top:auto;padding-top:14px}
+.bike svg{width:100%;height:auto;display:block;border-radius:14px;background:var(--ink)}
+.bike figcaption{font-size:15px;margin-top:8px;color:var(--forest)}
+.dmon{background:#0d3a13}
+.dmon h3{font-family:var(--disp);font-weight:700;font-size:22px;color:var(--white)}
+.dmon .k{font-size:15px;color:var(--mist);margin-top:2px}
+.tubes{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-top:16px}
+.tube{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.tube .v{font-family:var(--disp);font-weight:700;font-size:clamp(11px,2.9vw,17px);color:var(--white);height:22px;direction:ltr}
+.tube .g{width:100%;max-width:46px;height:clamp(210px,24vw,330px);border:2px solid var(--leaf);border-top:0;border-radius:0 0 14px 14px;position:relative;overflow:hidden;background:rgba(135,175,115,.08)}
+.tube .g b{position:absolute;left:0;right:0;bottom:0;background:var(--leaf);transition:height .6s cubic-bezier(.2,.7,.2,1)}
+.tube.top .g b{background:var(--cream)}
+.tube .g u{position:absolute;left:0;right:0;border-top:2px dashed var(--white);opacity:.75}
+.tube.na .g{border-style:dashed;border-color:#4b6f47;border-top:0;background:none}
+.tube.rec .v::after{content:" ★";color:var(--straw)}
+.tube .m{font-weight:700;font-size:clamp(10px,2.7vw,15px);color:var(--cream);text-align:center;line-height:1.1;white-space:nowrap}
+.tube .m small{display:block;font-weight:400;font-size:.85em;color:var(--mist)}
+.dnote{margin-top:16px;font-size:15px;color:var(--mist);display:flex;flex-wrap:wrap;gap:4px 16px}
+.dnote span{display:flex;align-items:center;gap:6px}
+.dnote i{display:inline-block;width:18px;border-top:2px dashed var(--white)}
+.nomon{margin-top:16px;border:2px dashed var(--leaf);border-radius:16px;padding:22px;font-size:18px;color:var(--cream)}
+
+/* ---------- decade plots ---------- */
+.mid .lead{color:var(--ink)}
+.plots{display:grid;grid-template-columns:1fr;gap:12px;margin-top:24px}
+@media(min-width:620px){.plots{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.plots{grid-template-columns:repeat(3,1fr);gap:16px}}
+.dec{background:var(--green);border-radius:18px;padding:12px 10px 10px;color:var(--cream)}
+.dec h3{font-family:var(--disp);font-weight:700;font-size:clamp(15px,3.6vw,20px);color:var(--white);display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:0 2px}
+.dec h3 small{font-family:var(--text);font-weight:700;font-size:12px;color:var(--cream);white-space:nowrap}
+.mh,.yr{display:grid;grid-template-columns:44px repeat(9,1fr) 50px;align-items:center}
+.mh{font-size:13px;font-weight:700;color:var(--cream);text-align:center;margin-top:8px}
+.yr{width:100%;border:0;padding:0;background:none;color:inherit;border-radius:99px;height:26px}
+.yr:nth-of-type(odd){background:rgba(4,41,7,.16)}
+.yr:hover{background:rgba(225,229,195,.25)}
+.yr.sel{background:var(--ink);box-shadow:inset 0 0 0 2px var(--straw)}
+.yr .y{font-family:var(--disp);font-weight:500;font-size:13px;direction:ltr}
+.yr .c{display:flex;align-items:center;justify-content:center;height:100%}
+.yr .c i{display:block;border-radius:50%;background:var(--cream);height:calc(var(--s)*100%);aspect-ratio:1}
+.yr .c i.z{background:var(--ink);height:5px;border-radius:1px;transform:rotate(45deg)}
+.yr .c i.r{background:var(--white);box-shadow:0 0 0 2px var(--ink)}
+.yr .t{font-family:var(--disp);font-weight:700;font-size:13px;direction:ltr}
+.yr .only{grid-column:2/-1;font-size:13px;font-weight:700;text-align:center;white-space:nowrap}
+.dotleg{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:16px;font-weight:700;font-size:15px}
+.dotleg span{display:flex;align-items:center;gap:7px}
+.dotleg i{display:block;border-radius:50%;background:var(--cream);box-shadow:0 0 0 2px var(--green)}
+
+/* ---------- records ---------- */
+.recs{display:grid;gap:14px;margin-top:26px}
+@media(min-width:700px){.recs{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.recs{grid-template-columns:repeat(3,1fr)}}
+.rec{background:var(--white);border:3px solid var(--ink);border-radius:var(--r);padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.rec h3{font-family:var(--disp);font-weight:700;font-size:24px;line-height:1.1}
+.rec .fig{font-size:54px;line-height:1;color:var(--green)}
+.rec .fig+span{font-family:var(--disp);font-weight:700;font-size:18px;color:var(--green);margin-inline-start:5px}
+.rec p{font-size:16px;line-height:1.45}
+.rec .viz{margin:6px 0 4px}
+.rec .go{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--cream);border:0;border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px}
+.rec .go:hover{background:var(--green)}
+.rec.inkc{background:var(--ink);color:var(--cream)} .rec.inkc .fig,.rec.inkc .fig+span{color:var(--straw)} .rec.inkc .go{background:var(--cream);color:var(--ink)}
+.rec.strawc{background:var(--straw)} .rec.strawc .fig,.rec.strawc .fig+span{color:var(--ink)}
+.rec.leafc{background:var(--leaf)} .rec.leafc .fig,.rec.leafc .fig+span{color:var(--ink)}
+.gos{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.hb{display:grid;grid-template-columns:auto 1fr auto;gap:5px 8px;align-items:center;font-size:14px;font-weight:700}
+.hb div{height:18px;border-radius:99px;background:var(--green);min-width:4px}
+.hb div.a{background:repeating-linear-gradient(45deg,var(--leaf) 0 3px,transparent 3px 6px);outline:2px solid var(--leaf);outline-offset:-2px}
+.spark{display:flex;align-items:flex-end;gap:2px;height:74px}
+.spark i{flex:1;background:var(--mist);border-radius:3px 3px 0 0;min-height:2px;display:block}
+.spark i.h{background:var(--ink)} .inkc .spark i{background:var(--green)} .inkc .spark i.h{background:var(--straw)}
+.spark i.z{background:none;border:2px solid var(--straw);border-radius:50%;height:auto;aspect-ratio:1;min-height:0}
+.sparkl{display:flex;gap:2px;font-size:11px;font-weight:700;text-align:center;margin-top:3px}
+.sparkl span{flex:1;min-width:0;overflow:hidden}
+.strip{display:flex;gap:1px;align-items:center;height:30px}
+.strip i{flex:1;height:14px;background:var(--mist);border-radius:2px;display:block}
+.strip i.on{height:30px;background:var(--ink)} .strip i.dryon{height:30px;background:var(--ink)}
+.strawc .strip i{background:rgba(4,41,7,.25)}
+.stripl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;direction:rtl}
+.ring{display:flex;align-items:center;gap:14px}
+.ring svg{width:92px;height:92px;flex:none}
+.drops{display:flex;align-items:flex-end;gap:16px}
+.drops div{text-align:center;font-size:13px;font-weight:700}
+.drops svg{display:block;margin:0 auto 4px}
+
+/* ---------- months ---------- */
+.mavg{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:28px;align-items:end}
+.ma{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.ma .d{width:100%;display:flex;align-items:flex-end;justify-content:center;height:clamp(76px,20vw,180px)}
+.ma .d svg{display:block;height:auto}
+.ma .v{font-size:clamp(13px,3.4vw,24px);color:var(--white)}
+.ma .p{font-size:clamp(10px,2.6vw,14px);color:var(--mist);font-weight:700}
+.ma .m{font-weight:700;font-size:clamp(10px,2.7vw,16px);white-space:nowrap}
+.mrec{margin-top:30px}
+.mrec h3{font-family:var(--disp);font-weight:700;font-size:24px;color:var(--white)}
+.mrl{display:grid;gap:8px;margin-top:12px;grid-template-columns:1fr}
+@media(min-width:640px){.mrl{grid-template-columns:repeat(3,1fr)}}
+.mrl button{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:#0d3a13;border:2px solid var(--green);border-radius:16px;padding:10px 14px;color:var(--cream);text-align:right}
+.mrl button:hover{background:var(--green)}
+.mrl b{font-size:17px}.mrl .num{font-size:22px;color:var(--white)}.mrl small{color:var(--mist);font-size:14px}
+
+/* ---------- table ---------- */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.tools input{height:46px;border-radius:99px;border:3px solid var(--ink);background:var(--white);padding:0 18px;font-size:16px;flex:1;min-width:200px;max-width:340px}
+.tools .cnt{font-weight:700;color:var(--green)}
+.tw{margin-top:14px;overflow:auto;max-height:76vh;border:3px solid var(--ink);border-radius:var(--r);background:var(--white)}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:600px;font-size:14px}
+@media(min-width:800px){table{font-size:16px}}
+th,td{padding:6px 5px;text-align:center;border-bottom:1px solid var(--cream);white-space:nowrap}
+thead th{position:sticky;top:0;background:var(--ink);color:var(--cream);z-index:3;padding:0}
+thead th button{background:none;border:0;color:inherit;font-weight:700;padding:11px 6px;width:100%;font-size:14px}
+thead th button:hover{color:var(--white)}
+thead th[aria-sort] button{color:var(--straw)}
+tbody th{position:sticky;right:0;background:var(--paper);z-index:2;text-align:right;font-weight:700}
+thead th:first-child{right:0;z-index:4}
+tbody th small{display:block;font-weight:400;color:var(--green);font-size:12px;line-height:1.1}
+tbody tr{cursor:pointer}
+tbody tr:hover th,tbody tr.sel th{background:var(--straw)}
+td{font-family:var(--disp);font-weight:500;direction:ltr;font-variant-numeric:tabular-nums}
+td.tt{font-weight:700;background:var(--cream);border-left:2px solid var(--ink)}
+.swipe{font-weight:700;color:var(--green);font-size:15px}
+@media(min-width:800px){.swipe{display:none}}
+td.rc{font-weight:700;box-shadow:inset 0 0 0 2px var(--ink);border-radius:8px}
+td.na{color:#9aa58f}
+.tnote{font-size:15px;margin-top:12px;color:var(--forest);display:flex;flex-wrap:wrap;gap:4px 18px}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:var(--cream);padding:46px 0 60px}
+.fg{display:grid;gap:26px}
+@media(min-width:860px){.fg{grid-template-columns:1.5fr 1fr;align-items:start}}
+footer ul{margin:14px 0 0;padding:0 20px 0 0}
+footer li{margin-bottom:9px;font-size:16px}
+footer blockquote{margin:0;padding:14px 18px;background:#0d3a13;border-radius:16px;border-right:6px solid var(--straw);font-size:17px}
+footer figure{margin:0}
+footer img{width:100%;height:auto;border-radius:18px;display:block}
+.about{margin-top:34px;font-size:13px;color:var(--mist)}
+.about summary{cursor:pointer;display:inline-block;padding:6px 0;list-style:none;text-decoration:underline;text-underline-offset:3px}
+.about summary::-webkit-details-marker{display:none}
+.about li{font-size:13px;margin-bottom:6px}
+.totop{position:fixed;left:14px;bottom:14px;z-index:40;width:50px;height:50px;border-radius:50%;background:var(--ink);color:var(--cream);border:3px solid var(--cream);font-size:22px;display:none}
+.totop.show{display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="#hero" aria-label="גשם בבארי, לראש העמוד">
+        <svg viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1C7 7 2 11.5 2 16.5a9 9 0 0 0 18 0C20 11.5 15 7 11 1z" fill="#87af73"/><circle cx="8" cy="17" r="2.2" fill="#e1e5c3"/></svg>
+        גשם בבארי
+      </a>
+      <div class="search" role="search">
+        <label class="sr" for="q">חיפוש עונה או שנה</label>
+        <svg viewBox="0 0 20 20" fill="none" stroke="#b5d0a0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l5 5"/></svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="חיפוש: 1992 או תשנ״ב" aria-controls="res" aria-expanded="false">
+        <div class="results" id="res" role="listbox"></div>
+      </div>
+    </div>
+    <nav class="chips" aria-label="ניווט בעמוד">
+      <a href="#onot">כל העונות</a>
+      <a href="#ona">עונה מקרוב</a>
+      <a href="#helkot">חלקות העשורים</a>
+      <a href="#siim">שיאים וחריגים</a>
+      <a href="#hodashim">החודשים</a>
+      <a href="#tavla">הטבלה המלאה</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="hero" aria-label="פתיחה">
+  <div class="sky">
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <svg class="cloud" viewBox="0 0 1200 74" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0h1200v34c-30 26-88 30-124 8-26 28-92 34-128 6-34 30-104 30-140 2-30 24-96 28-130 0-36 30-110 30-146 0-32 26-98 26-132-2-34 30-104 32-140 4-36 26-98 24-130-4C96 70 34 66 0 40z" fill="#46763d"/>
+      <path d="M0 0h1200v16c-60 22-130 22-190 2-70 24-150 22-214 0-66 22-140 22-204 0-70 24-150 24-216 0-64 22-134 22-196 0-62 20-124 20-180 0z" fill="#042907"/>
+    </svg>
+    <svg class="skyline" viewBox="0 0 1200 300" aria-hidden="true">
+      <!-- dining hall -->
+      <path d="M268 62l112-22v260H268z" fill="#b5d0a0"/><path d="M380 40l96 34v226h-96z" fill="#87af73"/>
+      <path d="M268 62l112-22 96 34" fill="none" stroke="#e1e5c3" stroke-width="7" stroke-linejoin="round"/>
+      <g fill="#87af73"><rect x="286" y="96" width="76" height="14" rx="3"/><rect x="286" y="132" width="76" height="14" rx="3"/><rect x="286" y="168" width="76" height="14" rx="3"/><rect x="286" y="204" width="76" height="14" rx="3"/></g>
+      <g fill="#46763d"><rect x="398" y="104" width="60" height="12" rx="3"/><rect x="398" y="140" width="60" height="12" rx="3"/><rect x="398" y="176" width="60" height="12" rx="3"/><rect x="398" y="212" width="60" height="12" rx="3"/></g>
+      <!-- houses -->
+      <path d="M-20 300v-62l92-50 96 50v62z" fill="#e1e5c3"/><path d="M-26 240l98-54 102 54" fill="none" stroke="#042907" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="52" y="250" width="26" height="50" rx="3" fill="#87af73"/>
+      <path d="M150 300v-52l84-44 90 44v52z" fill="#e1e5c3"/><path d="M144 250l90-48 96 48" fill="none" stroke="#042907" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="250" y="258" width="30" height="20" rx="3" fill="#87af73"/>
+      <path d="M470 300v-40l70-36 76 36v40z" fill="#e1e5c3"/><path d="M464 262l76-40 82 40" fill="none" stroke="#042907" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- trees -->
+      <g fill="#042907"><circle cx="118" cy="246" r="40"/><circle cx="160" cy="262" r="34"/><circle cx="84" cy="266" r="30"/><rect x="60" y="270" width="130" height="30"/></g>
+      <g fill="#e1e5c3"><circle cx="100" cy="236" r="4"/><circle cx="128" cy="222" r="4"/><circle cx="146" cy="250" r="4"/><circle cx="112" cy="262" r="4"/><circle cx="170" cy="268" r="4"/><circle cx="84" cy="270" r="4"/><circle cx="136" cy="278" r="4"/></g>
+      <g fill="#46763d"><circle cx="560" cy="258" r="38"/><circle cx="602" cy="270" r="30"/><circle cx="526" cy="274" r="28"/><rect x="500" y="276" width="130" height="24"/></g>
+      <g fill="#b5d0a0"><circle cx="548" cy="246" r="3.5"/><circle cx="574" cy="262" r="3.5"/><circle cx="598" cy="266" r="3.5"/><circle cx="530" cy="276" r="3.5"/><circle cx="562" cy="282" r="3.5"/></g>
+      <!-- tower with menorah -->
+      <path d="M676 300v-44l30-20 30 20v44z" fill="#46763d"/>
+      <rect x="712" y="118" width="74" height="182" rx="10" fill="#46763d"/><rect x="756" y="118" width="30" height="182" rx="10" fill="#1d4a22"/>
+      <rect x="704" y="104" width="90" height="20" rx="10" fill="#042907"/>
+      <g fill="none" stroke="#042907" stroke-width="5" stroke-linecap="round"><path d="M749 104V62"/><path d="M737 66v10a12 12 0 0 0 24 0V66"/><path d="M727 66v12a22 22 0 0 0 44 0V66"/><path d="M717 66v14a32 32 0 0 0 64 0V66"/></g>
+      <path d="M700 300v-16h98v16z" fill="#042907"/>
+      <!-- cyclist -->
+      <g stroke="#042907" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="630" cy="284" r="13"/><circle cx="672" cy="284" r="13"/><path d="M630 284l14-20h22l6 20M644 264l8 20h-22M662 258h10"/></g>
+      <circle cx="646" cy="240" r="7" fill="#042907"/><path d="M640 262c0-12 6-16 12-16l12 12" stroke="#042907" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <!-- cypresses -->
+      <g fill="#042907"><ellipse cx="872" cy="226" rx="15" ry="76" transform="rotate(3 872 300)"/><ellipse cx="918" cy="214" rx="17" ry="88" transform="rotate(5 918 300)"/><ellipse cx="968" cy="234" rx="14" ry="68" transform="rotate(6 968 300)"/><ellipse cx="1014" cy="206" rx="18" ry="96" transform="rotate(8 1014 300)"/><ellipse cx="1070" cy="240" rx="13" ry="62" transform="rotate(10 1070 300)"/><ellipse cx="1118" cy="252" rx="12" ry="50" transform="rotate(12 1118 300)"/><ellipse cx="1164" cy="262" rx="10" ry="40" transform="rotate(14 1164 300)"/></g>
+      <rect x="-20" y="290" width="1240" height="12" fill="#042907"/>
+    </svg>
+  </div>
+  <div class="field">
+    <svg id="furrows" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="wrap">
+      <h1>גשם בבארי</h1>
+      <p class="sub">יומן הגשמים של קיבוץ בארי. 80 עונות, מסתיו 1946 ועד חורף 2025/26, חודש אחרי חודש.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+</section>
+
+<section id="onot" class="sec">
+  <div class="wrap">
+    <h2>80 עונות, עמוד גשם לכל עונה</h2>
+    <p class="lead">כל עמוד יורד מהענן. ככל שהוא ארוך וכהה יותר, העונה הייתה גשומה יותר. עונות שחונות מאוד נצבעות בצבע הקש. המספרים בצד הם מילימטרים, והזמן מתקדם מימין לשמאל.</p>
+    <div class="readout" id="readout" aria-live="polite"></div>
+    <div class="chartbox">
+      <svg class="cloudband" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v40H0z" fill="#fff"/><path d="M0 0h1200v40c-40-16-90-16-126 0-44-18-100-18-142 0-40-16-92-16-130 0-44-18-102-18-144 0-40-16-90-16-128 0-42-18-98-18-140 0-40-16-92-16-130 0-42-18-98-18-138 0-36-16-86-16-122 0z" fill="#042907"/></svg>
+      <div class="plot" id="plot"></div>
+      <div class="axis" id="axis"></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <p class="hint">געו בעמוד או גררו לאורך התרשים. הקשה בוחרת עונה ופותחת אותה למטה.</p>
+  </div>
+</section>
+
+<section id="ona" class="sec dark">
+  <div class="wrap">
+    <h2>עונה אחת מקרוב</h2>
+    <div class="pick">
+      <button id="prev" aria-label="העונה הקודמת">→</button>
+      <label class="sr" for="ysel">בחירת עונה</label>
+      <select id="ysel"></select>
+      <button id="next" aria-label="העונה הבאה">←</button>
+    </div>
+    <div class="dgrid">
+      <div class="card dsum" id="dsum"></div>
+      <div class="card dmon" id="dmon"></div>
+    </div>
+  </div>
+</section>
+
+<section id="helkot" class="sec mid">
+  <div class="wrap">
+    <h2>חלקות העשורים</h2>
+    <p class="lead">כל חלקה היא עשור, כל שורה עונה, וכל נקודה חודש, מאוקטובר (מימין) עד יוני. נקודה גדולה פירושה חודש גשום. כך רואים בבת אחת מתי הגשם הקדים, מתי איחר ומתי לא בא.</p>
+    <div class="dotleg" id="dotleg"></div>
+    <div class="plots" id="plots"></div>
+  </div>
+</section>
+
+<section id="siim" class="sec">
+  <div class="wrap">
+    <h2>שיאים וחריגים</h2>
+    <p class="lead">האירועים שבולטים בטבלה: המבול, הבצורת, הגשם שהגיע ביוני והחורף שנעלם. כל המספרים מחושבים ישירות מהמדידות.</p>
+    <div class="recs" id="recs"></div>
+  </div>
+</section>
+
+<section id="hodashim" class="sec dark">
+  <div class="wrap">
+    <h2>מתי יורד הגשם</h2>
+    <p class="lead" id="mlead"></p>
+    <div class="mavg" id="mavg"></div>
+    <div class="mrec">
+      <h3>השיא של כל חודש</h3>
+      <div class="mrl" id="mrl"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tavla" class="sec creamy">
+  <div class="wrap">
+    <h2>הטבלה המלאה</h2>
+    <p class="lead">כל המדידות, במילימטרים. הקשה על כותרת ממיינת, הקשה על שורה פותחת את העונה.</p>
+    <div class="tools">
+      <label class="sr" for="tf">סינון הטבלה</label>
+      <input id="tf" type="search" placeholder="סינון: 1975, תשל״ה, 198">
+      <span class="cnt" id="tcnt"></span><span class="swipe">← גללו הצידה לכל החודשים</span>
+    </div>
+    <div class="tw" tabindex="0" aria-label="טבלת הגשמים, ניתנת לגלילה"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    <div class="tnote"><span>תא ריק: אין רישום בטבלת המקור</span><span>מסגרת כהה: שיא החודש</span><span>חלקי: עונה שלא נמדדה במלואה</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fg">
+    <div>
+      <blockquote>מדידה אלקטרונית מתחנה על גג חד"א החל ממרץ 2024, מאומת ומגובה במדידה ידנית במשרד גד"ש.</blockquote>
+    </div>
+    <figure>
+      <img alt="סמל קיבוץ בארי: מבני הקיבוץ, מגדל עם מנורה, ברושים ושדות. נוסד באוקטובר 1946, מבצע הקמת 11 הנקודות בנגב" src="/*LOGO*/">
+    </figure>
+  </div>
+  <div class="wrap">
+    <details class="about">
+      <summary>על הנתונים</summary>
+      <ul id="about"></ul>
+    </details>
+  </div>
+</footer>
+<noscript><p style="padding:20px">האתר צריך JavaScript כדי להציג את התרשימים.</p></noscript>
+
+<script>
+"use strict";
+const RAW=/*DATA*/;
+const MONTHS=['אוקטובר','נובמבר','דצמבר','ינואר','פברואר','מרץ','אפריל','מאי','יוני'];
+const MSHORT=['אוק׳','נוב׳','דצמ׳','ינו׳','פבר׳','מרץ','אפר׳','מאי','יוני'];
+const M1=['א','נ','ד','י','פ','מ','א','מ','י'];
+const PARTIAL={2023:'בטבלה רשומים רק מרץ, אפריל ומאי 2024. אוקטובר עד פברואר ללא מדידה. ממרץ 2024 המדידה אלקטרונית, מתחנה על גג חדר האוכל, ומגובה במדידה ידנית.',2025:'העונה האחרונה בטבלה. נרשמו נובמבר ודצמבר 2025 בלבד.'};
+const D=RAW.map(([y,h,m,t],i)=>({i,y,h,m,t,lab:y+'/'+String((y+1)%100).padStart(2,'0'),part:y in PARTIAL,nah:!m}));
+const byY=new Map(D.map(d=>[d.y,d]));
+const $=s=>document.querySelector(s);
+const f1=v=>Number.isInteger(v)?String(v):v.toFixed(1);
+const N=(v,c='')=>`<span class="num ${c}">${f1(v)}</span>`;
+const mm='מ״מ';
+const calY=(d,k)=>k<3?d.y:d.y+1;
+
+/* ---------- statistics, all computed from the sheet ---------- */
+const FULL=D.filter(d=>!d.part);
+const AVG=FULL.reduce((s,d)=>s+d.t,0)/FULL.length;
+const AVG_SHEET=D.reduce((s,d)=>s+d.t,0)/D.length;
+const RANK=[...FULL].sort((a,b)=>b.t-a.t); RANK.forEach((d,k)=>d.rank=k+1);
+const MFULL=FULL.filter(d=>d.m);
+const MAVG=MONTHS.map((_,k)=>MFULL.reduce((s,d)=>s+(d.m[k]||0),0)/MFULL.length);
+const MSUM=MAVG.reduce((a,b)=>a+b,0);
+const MREC=MONTHS.map((_,k)=>{let b=null;D.forEach(d=>{if(d.m&&d.m[k]!=null&&(!b||d.m[k]>b.v))b={v:d.m[k],d,k}});return b});
+const MMAX=Math.max(...MREC.map(r=>r.v));
+const cls=d=>{if(d.part)return'part';const r=d.t/AVG;return r<.6?'c1':r<1?'c3':r<1.5?'c4':'c5'};
+const ratioTxt=d=>{const r=d.t/AVG;if(r>=1.95)return'פי '+r.toFixed(1)+' מהממוצע';const p=Math.round(r*100);return p+'% מהממוצע'};
+
+/* ---------- hero ---------- */
+(function(){
+  let s='',vx=820,vy=-60,seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let k=0;k<16;k++){const a=-1500+k*260;s+=`<path d="M${vx} ${vy}L${a} 600h130z" fill="#92b77c"/>`}
+  s+=`<path d="M0 0h1200v26H0z" fill="#46763d"/><path d="M700 26c-40 150-330 250-380 574h150c20-300 250-430 262-574z" fill="#e1e5c3" opacity=".9"/>`;
+  for(let k=0;k<46;k++)s+=`<circle cx="${(rnd()*1200).toFixed(0)}" cy="${(60+rnd()*530).toFixed(0)}" r="${(2+rnd()*3).toFixed(1)}" fill="#e1e5c3" opacity=".75"/>`;
+  $('#furrows').innerHTML=s;
+  const wet=RANK[0],dry=RANK[RANK.length-1];
+  $('#stats').innerHTML=
+   `<div class="stat"><span class="num">${D.length}</span><span class="u">עונות</span><p>מ־${D[0].lab} ועד ${D[D.length-1].lab}</p></div>`+
+   `<div class="stat light"><span class="num">${AVG.toFixed(0)}</span><span class="u">${mm}</span><p>ממוצע לעונה מלאה</p></div>`+
+   `<button class="stat light" data-go="${wet.y}"><span class="num">${f1(wet.t)}</span><span class="u">${mm}</span><p>העונה הגשומה ביותר, ${wet.lab}</p></button>`+
+   `<button class="stat" data-go="${dry.y}"><span class="num">${f1(dry.t)}</span><span class="u">${mm}</span><p>העונה השחונה ביותר, ${dry.lab}</p></button>`;
+  /* rain */
+  const c=$('#rain'),x=c.getContext('2d');let W,H,drops=[],on=true,raf=0;
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){const r=c.getBoundingClientRect(),dp=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*dp;c.height=H*dp;x.setTransform(dp,0,0,dp,0,0);
+    const n=Math.round(W/9);drops=Array.from({length:n},()=>({x:Math.random()*(W+80),y:Math.random()*H,l:10+Math.random()*16,v:5+Math.random()*5,w:1.5+Math.random()*1.5}))}
+  function draw(){x.clearRect(0,0,W,H);x.lineCap='round';x.strokeStyle='#87af73';
+    for(const d of drops){x.lineWidth=d.w;x.globalAlpha=.35+d.w/6;x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-d.l*.22,d.y+d.l);x.stroke();
+      if(!still){d.y+=d.v;d.x-=d.v*.22;if(d.y>H){d.y=40;d.x=Math.random()*(W+80)}}}
+    if(on&&!still)raf=requestAnimationFrame(draw)}
+  size();draw();addEventListener('resize',()=>{cancelAnimationFrame(raf);size();draw()});
+  new IntersectionObserver(e=>{on=e[0].isIntersecting;cancelAnimationFrame(raf);if(on)draw()}).observe(c);
+})();
+
+/* ---------- all seasons ---------- */
+const YMAX=800;let SEL=null;
+(function(){
+  const p=$('#plot');let h='';
+  [200,400,600].forEach(v=>h+=`<div class="grid" style="top:${v/YMAX*100}%"><span>${v}</span></div>`);
+  h+='<div class="bars" id="bars">'+D.map(d=>`<button class="bar ${cls(d)}" data-y="${d.y}" style="--h:${(d.t/YMAX*100).toFixed(2)}%" aria-label="עונת ${d.lab}, ${f1(d.t)} מילימטר${d.part?', עונה חלקית':''}"><i style="transition-delay:${d.i*9}ms"></i></button>`).join('')+'</div>';
+  h+=`<div class="avg" style="top:${AVG/YMAX*100}%"><span title="הממוצע הרב־שנתי">${AVG.toFixed(0)}</span></div>`;
+  const w=RANK[0];h+=`<div class="peak" style="right:${(w.i+.5)/D.length*100}%;top:${w.t/YMAX*100}%">${f1(w.t)}</div>`;
+  p.innerHTML=h;
+  $('#axis').innerHTML=D.filter(d=>d.y%10===0).map(d=>`<span style="right:${(d.i+.5)/D.length*100}%">${d.y}</span>`).join('');
+  $('#legend').innerHTML=[['c1','שחונה מאוד, פחות מ־60% מהממוצע'],['c3','מתחת לממוצע'],['c4','מעל הממוצע'],['c5','גשומה מאוד, מעל 150%']].map(([c,t])=>`<span><i style="background:var(--${c})"></i>${t}</span>`).join('')+`<span><i style="background:repeating-linear-gradient(45deg,var(--leaf) 0 2px,#fff 2px 4px);outline:1px solid var(--leaf)"></i>עונה חלקית</span><span><b style="display:inline-block;width:22px;border-top:2px dashed var(--ink)"></b>הממוצע, ${AVG.toFixed(0)} ${mm}</span>`;
+  const bars=$('#bars');
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){bars.classList.add('in');o.disconnect()}},{threshold:.2}).observe(p);
+  let hov=null;
+  const at=ev=>{const r=bars.getBoundingClientRect();const k=Math.floor((r.right-ev.clientX)/r.width*D.length);return D[Math.max(0,Math.min(D.length-1,k))]};
+  const setHov=d=>{if(hov===d)return;bars.querySelectorAll('.hov').forEach(b=>b.classList.remove('hov'));hov=d;if(d){bars.children[d.i].classList.add('hov')}readout(d||SEL)};
+  p.addEventListener('pointermove',ev=>setHov(at(ev)));
+  p.addEventListener('pointerleave',()=>setHov(null));
+  p.addEventListener('click',ev=>{select(at(ev).y);setHov(null)});
+  bars.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){const b=ev.target.closest('.bar');if(b){ev.preventDefault();select(+b.dataset.y,{scroll:true})}}});
+})();
+function readout(d){
+  $('#readout').innerHTML=`<span class="ry">${d.lab} · ${d.h}</span><span>${N(d.t,'big')} ${mm}</span><span class="cmp">${d.part?'עונה חלקית':ratioTxt(d)+(d.nah?' · נמדד בנאחביר':'')}</span>`;
+}
+
+/* ---------- season detail ---------- */
+(function(){
+  const s=$('#ysel');
+  s.innerHTML=[...D].reverse().map(d=>`<option value="${d.y}">${d.lab} · ${d.h}</option>`).join('');
+  s.onchange=()=>select(+s.value);
+  $('#prev').onclick=()=>SEL.i>0&&select(D[SEL.i-1].y);
+  $('#next').onclick=()=>SEL.i<D.length-1&&select(D[SEL.i+1].y);
+  addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+    const r=$('#ona').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    if(e.key==='ArrowRight')$('#prev').click();if(e.key==='ArrowLeft')$('#next').click()});
+})();
+function bikeSVG(t){
+  const k=.16,g=176,h=Math.min(t,820)*k,ax=g-53;
+  let s=`<svg viewBox="0 0 320 196" role="img" aria-label="גובה המים ביחס לאופניים"><rect width="320" height="196" fill="#042907"/>`;
+  [200,400,600,800].forEach(v=>{s+=`<path d="M0 ${g-v*k}h320" stroke="#46763d" stroke-width="1" stroke-dasharray="3 5"/><text x="6" y="${g-v*k-4}" fill="#87af73" font-size="11" font-family="Fredoka,Arial" font-weight="500" text-anchor="start" direction="ltr">${v/10}${v===800?' ס״מ':''}</text>`});
+  s+=`<g fill="none" stroke="#e1e5c3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="78" cy="${ax}" r="50.5"/><circle cx="236" cy="${ax}" r="50.5"/><path d="M78 ${ax}h74L136 56M78 ${ax}l60-56 72-6M152 ${ax}l62-50M210 46l26 ${ax-46}M210 46l-6-14M194 32h26M122 50h30"/></g>`;
+  s+=`<circle cx="152" cy="${ax}" r="7" fill="#e1e5c3"/>`;
+  s+=`<rect class="wl" x="0" y="${g-h}" width="320" height="${h}" fill="#87af73" opacity=".72"/><path d="M0 ${g-h}h320" stroke="#fff" stroke-width="3"/>`;
+  s+=`<rect x="0" y="${g}" width="320" height="20" fill="#46763d"/></svg>`;
+  return s;
+}
+function bikeTxt(d){const cm=f1(Math.round(d.t)/10);
+  const rel=d.t>=660?'מכסה את גלגל האופניים כולו':d.t>=330?'עובר את ציר הגלגל':d.t>=165?'מגיע בערך לחצי הדרך אל ציר הגלגל':'בקושי מרטיב את תחתית הגלגל';
+  return `אילו נשאר כל הגשם על הקרקע: ${cm} ס״מ של מים, גובה ש${rel}. גלגל של 26 אינץ׳ גובהו כ־66 ס״מ.`}
+function renderDetail(d){
+  let tags='';
+  if(d.part)tags+=`<span class="tag note">עונה חלקית</span>`;
+  else{tags+=`<span class="tag ${d.t<AVG*.85?'dry':''}">${ratioTxt(d)}</span><span class="tag">מקום ${d.rank} מתוך ${FULL.length} בגשם</span>`;
+    if(d.rank===1)tags+=`<span class="tag">שיא כל הזמנים</span>`;if(d.rank===FULL.length)tags+=`<span class="tag dry">השחונה ביותר</span>`}
+  if(d.nah)tags+=`<span class="tag note">נמדד בנאחביר</span>`;
+  let txt='';
+  if(d.part)txt=PARTIAL[d.y];
+  else if(d.nah)txt='בטבלה רשום רק הסך העונתי, עם הציון "נאחביר", נקודת ההתיישבות הראשונה של בארי. אין פירוט חודשי.';
+  else{let k=0;d.m.forEach((v,j)=>{if((v||0)>(d.m[k]||0))k=j});const diff=d.t-AVG;
+    txt=`${diff>=0?f1(Math.round(diff*10)/10)+' '+mm+' מעל':f1(Math.round(-diff*10)/10)+' '+mm+' מתחת'} לממוצע הרב־שנתי. החודש הגשום היה ${MONTHS[k]} ${calY(d,k)}, עם ${f1(d.m[k])} ${mm}, שהם ${Math.round(d.m[k]/d.t*100)}% מגשמי העונה.`}
+  $('#dsum').innerHTML=`<div class="heb">${d.h} · ${d.lab}</div><div><span class="num tot">${f1(d.t)}</span><span>${mm}</span></div><div class="tags">${tags}</div><p>${txt}</p>`+
+    (d.part?'':`<figure class="bike" style="margin:0;margin-top:auto;padding-top:14px">${bikeSVG(d.t)}<figcaption>${bikeTxt(d)}</figcaption></figure>`);
+  let h=`<h3>חודש אחרי חודש</h3><p class="k">מאוקטובר ${d.y} עד יוני ${d.y+1}, במילימטרים</p>`;
+  if(!d.m)h+=`<div class="nomon">אין פירוט חודשי לעונה הזאת. המדידה החודשית בטבלה מתחילה בעונת 1949/50.</div>`;
+  else{const top=Math.max(...d.m.map(v=>v||0));const SC=Math.max(top,120)*1.04;const hasRec=d.m.some((v,k)=>MREC[k].d===d);
+    h+='<div class="tubes">'+d.m.map((v,k)=>{const rec=MREC[k].d===d;
+      return `<div class="tube ${v==null?'na':''} ${v&&v===top?'top':''} ${rec?'rec':''}" title="${MONTHS[k]} ${calY(d,k)}: ${v==null?'אין רישום':f1(v)+' '+mm}${rec?' (שיא החודש)':''}"><span class="v">${v==null?'':f1(v)}</span><div class="g"><b style="height:${v?Math.max(1.5,v/SC*100):0}%"></b>${v==null?'':`<u style="bottom:${MAVG[k]/SC*100}%"></u>`}</div><span class="m">${MSHORT[k]}<small>${calY(d,k)}</small></span></div>`}).join('')+'</div>';
+    h+=`<div class="dnote"><span><i></i>הממוצע הרב־שנתי של אותו חודש</span>${hasRec?'<span>★ שיא החודש בכל השנים</span>':''}<span>החודש הגשום בעונה מודגש בבהיר</span>${d.m.some(v=>v==null)?'<span>מבחנה מקווקוות: אין רישום</span>':''}</div>`}
+  $('#dmon').innerHTML=h;
+}
+function select(y,o={}){
+  const d=byY.get(y);if(!d)return;SEL=d;
+  document.querySelectorAll('.bar.sel,.yr.sel,tr.sel').forEach(e=>e.classList.remove('sel'));
+  document.querySelectorAll(`[data-y="${y}"]`).forEach(e=>{if(e.matches('.bar,.yr,tr'))e.classList.add('sel')});
+  $('#ysel').value=y;$('#prev').disabled=d.i===0;$('#next').disabled=d.i===D.length-1;
+  readout(d);renderDetail(d);
+  if(!o.silent)try{history.replaceState(null,'','#'+y)}catch(e){}
+  if(o.scroll)$('#ona').scrollIntoView({behavior:'smooth'});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){select(+b.dataset.go,{scroll:true})}});
+
+/* ---------- decade plots ---------- */
+(function(){
+  const groups=new Map();D.forEach(d=>{const k=Math.floor(d.y/10)*10;(groups.get(k)||groups.set(k,[]).get(k)).push(d)});
+  let h='';
+  for(const [k,arr] of groups){const full=arr.filter(d=>!d.part);const a=full.reduce((s,d)=>s+d.t,0)/full.length;
+    h+=`<div class="dec"><h3><span class="num">${arr[0].y}–${String(arr[arr.length-1].y+1).slice(2)}</span><small>ממוצע ${a.toFixed(0)} ${mm}</small></h3><div class="mh"><span></span>${M1.map((m,j)=>`<span title="${MONTHS[j]}">${m}</span>`).join('')}<span>סה״כ</span></div>`;
+    h+=arr.map(d=>`<button class="yr" data-y="${d.y}" data-go="${d.y}" aria-label="עונת ${d.lab}, ${f1(d.t)} מילימטר"><span class="y">${String(d.y).slice(2)}/${String(d.y+1).slice(2)}</span>`+
+      (d.m?d.m.map((v,j)=>`<span class="c" title="${MONTHS[j]} ${calY(d,j)}: ${v==null?'אין רישום':f1(v)+' '+mm}">${v==null?'':v===0?'<i class="z"></i>':`<i class="${MREC[j].d===d?'r':''}" style="--s:${Math.max(.16,Math.sqrt(v/MMAX)).toFixed(3)}"></i>`}</span>`).join('')+`<span class="t">${f1(d.t)}</span>`
+          :`<span class="only">סך עונתי בלבד: ${f1(d.t)} ${mm}</span>`)+`</button>`).join('');
+    h+='</div>'}
+  $('#plots').innerHTML=h;
+  $('#dotleg').innerHTML=[10,100,300].map(v=>{const s=Math.round(Math.sqrt(v/MMAX)*24);return `<span><i style="width:${s}px;height:${s}px"></i>${v} ${mm}</span>`}).join('')+
+    `<span><i style="width:6px;height:6px;background:var(--ink);box-shadow:none;border-radius:1px;transform:rotate(45deg)"></i>חודש בלי גשם</span><span><i style="width:12px;height:12px;background:none;box-shadow:none;border:1.5px dashed var(--ink)"></i>מקום ריק: אין רישום</span><span><i style="width:12px;height:12px;background:#fff;box-shadow:0 0 0 2px var(--ink)"></i>שיא החודש</span>`;
+})();
+
+/* ---------- records ---------- */
+(function(){
+  const go=(d,t)=>`<button class="go" data-go="${d.y}">${t||('לעונת '+d.lab)}</button>`;
+  const spark=(d,hl,lab=true)=>`<div class="spark">${d.m.map((v,k)=>v===0&&hl.includes(k)?`<i class="z"></i>`:`<i class="${hl.includes(k)?'h':''}" style="height:${(v||0)/MMAX*100}%"></i>`).join('')}</div>`+(lab?`<div class="sparkl">${M1.map(m=>`<span>${m}</span>`).join('')}</div>`:'');
+  const hb=rows=>{const mx=Math.max(...rows.map(r=>r[1]));return `<div class="hb">${rows.map(([l,v,a])=>`<span>${l}</span><div class="${a?'a':''}" style="width:${v/mx*100}%"></div><span class="num">${f1(Math.round(v*10)/10)}</span>`).join('')}</div>`};
+  const drop=(v,mx,px,fill)=>{const s=Math.max(8,Math.sqrt(v/mx)*px);return `<svg width="${s}" height="${s*1.25}" viewBox="0 0 40 50"><path d="M20 2C13 14 4 22 4 31a16 16 0 0 0 32 0C36 22 27 14 20 2z" fill="${fill}"/></svg>`};
+  const cards=[];
+  // 1 wettest season
+  const w=RANK[0],w2=RANK[1];
+  cards.push({c:'',t:'העונה הגשומה ביותר',fig:w.t,p:`בעונת ${w.lab} (${w.h}) ירדו ${ratioTxt(w)}. שלושה חודשים ברצף, דצמבר עד פברואר, עברו כל אחד את 170 ${mm}. במקום השני: ${w2.lab} עם ${f1(w2.t)} ${mm}.`,
+    v:hb([[w.lab,w.t],[w2.lab,w2.t],['ממוצע',AVG,1]]),go:go(w)});
+  // 2 wettest month
+  const wm=MREC.reduce((a,b)=>b.v>a.v?b:a);
+  cards.push({c:'inkc',t:'החודש הגשום ביותר',fig:wm.v,p:`${MONTHS[wm.k]} ${calY(wm.d,wm.k)}. בחודש אחד ירדו ${Math.round(wm.v/AVG*100)}% מגשמי עונה ממוצעת שלמה, פי ${(wm.v/MAVG[wm.k]).toFixed(1)} מ${MONTHS[wm.k]} רגיל.`,
+    v:`<div class="drops"><div>${drop(wm.v,wm.v,92,'#d9b23c')}${MONTHS[wm.k]} ${calY(wm.d,wm.k)}</div><div>${drop(MAVG[wm.k],wm.v,92,'#87af73')}${MONTHS[wm.k]} ממוצע<br><span class="num">${MAVG[wm.k].toFixed(1)}</span></div></div>`,go:go(wm.d)});
+  // 3 two month deluge
+  let tw=null;D.forEach(d=>{if(d.m)for(let k=0;k<8;k++){const s=(d.m[k]||0)+(d.m[k+1]||0);if(!tw||s>tw.s)tw={s,d,k}}});
+  cards.push({c:'',t:'חודשיים של מבול',fig:Math.round(tw.s*10)/10,p:`${MONTHS[tw.k]} ו${MONTHS[tw.k+1]} ${calY(tw.d,tw.k)}: ${f1(tw.d.m[tw.k])} ועוד ${f1(tw.d.m[tw.k+1])} ${mm}. שני חודשים רצופים שהביאו פי ${(tw.s/AVG).toFixed(1)} מעונה ממוצעת, ואז ינואר כמעט יבש.`,
+    v:spark(tw.d,[tw.k,tw.k+1]),go:go(tw.d)});
+  // 4 driest seasons
+  const dr=RANK.slice(-3).reverse();
+  cards.push({c:'strawc',t:'העונות השחונות',fig:dr[0].t,p:`שלוש עונות בלבד ירדו מתחת ל־100 ${mm}: ${dr.map(d=>d.lab+(d.nah?' (בנאחביר)':'')).join(', ')}. פחות משליש מהממוצע.`,
+    v:hb([...dr.map(d=>[d.lab,d.t]),['ממוצע',AVG,1]]),go:`<div class="gos">${dr.map(d=>go(d,d.lab)).join('')}</div>`});
+  // 5 dry winter
+  let dw=null;D.forEach(d=>{if(!d.m||d.part)return;let run=0;for(let k=1;k<=5;k++){if(d.m[k]===0){run++;if(!dw||run>dw.n)dw={n:run,d,e:k}}else run=0}});
+  const dwm=[];for(let k=dw.e-dw.n+1;k<=dw.e;k++)dwm.push(k);
+  cards.push({c:'inkc',t:'החורף שנעלם',fig:0,p:`בעונת ${dw.d.lab} נרשמו ${dw.n} חודשי חורף רצופים בלי טיפה: ${dwm.map(k=>MONTHS[k]).join(', ')}. הגשם חזר רק ב${MONTHS[dw.e+1]}, והעונה נסגרה ב־${f1(dw.d.t)} ${mm}.`,
+    v:spark(dw.d,dwm),go:go(dw.d)});
+  // 6 June rain
+  const ju=D.filter(d=>d.m&&d.m[8]>0);const jmax=ju.reduce((a,b)=>b.m[8]>a.m[8]?b:a);
+  cards.push({c:'leafc',t:'גשם ביוני',fig:ju.length,unit:'פעמים',p:`ב־${MFULL.length} עונות מלאות עם רישום חודשי, רק ב־${ju.length} נרשם גשם ביוני: ${ju.map(d=>(d.y+1)+' ('+f1(d.m[8])+')').join(', ')}. השיא: ${f1(jmax.m[8])} ${mm} ביוני ${jmax.y+1}.`,
+    v:`<div class="strip">${D.map(d=>`<i class="${d.m&&d.m[8]>0?'on':''}"></i>`).join('')}</div><div class="stripl"><span>${D[0].y}</span><span>${D[D.length-1].y+1}</span></div>`,go:`<div class="gos">${ju.map(d=>go(d,String(d.y+1))).join('')}</div>`});
+  // 7 October record
+  const oc=MREC[0];const oc100=D.filter(d=>d.m&&d.m[0]>=100);
+  cards.push({c:'',t:'היורה הגדול',fig:oc.v,p:`אוקטובר ${oc.d.y}: פי ${(oc.v/MAVG[0]).toFixed(1)} מאוקטובר ממוצע (${MAVG[0].toFixed(1)} ${mm}). רק ${oc100.length===2?'פעמיים':oc100.length+' פעמים'} עבר אוקטובר את ה־100 ${mm}: ${oc100.map(d=>d.y).join(' ו־')}.`,
+    v:`<div class="spark" style="height:60px;gap:1px">${D.map(d=>`<i class="${d===oc.d?'h':''}" style="height:${d.m&&d.m[0]?d.m[0]/oc.v*100:0}%;border-radius:2px 2px 0 0"></i>`).join('')}</div><div class="stripl"><span>${D[0].y}</span><span>כל חודשי אוקטובר</span><span>${D[D.length-1].y}</span></div>`,go:go(oc.d)});
+  // 8 one month share
+  let sh=null;MFULL.forEach(d=>d.m.forEach((v,k)=>{if(v&&(!sh||v/d.t>sh.r))sh={r:v/d.t,d,k,v}}));
+  const C=2*Math.PI*36;
+  cards.push({c:'',t:'עונה שלמה בחודש אחד',fig:Math.round(sh.r*100),unit:'%',p:`${MONTHS[sh.k]} ${calY(sh.d,sh.k)} הביא ${f1(sh.v)} ${mm}, כמעט שלושה רבעים מכל גשמי ${sh.d.lab}. בינואר ובפברואר שאחריו ירדו יחד ${f1(Math.round(((sh.d.m[3]||0)+(sh.d.m[4]||0))*10)/10)} ${mm} בלבד.`,
+    v:`<div class="ring"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="36" fill="none" stroke="#e1e5c3" stroke-width="16"/><circle cx="46" cy="46" r="36" fill="none" stroke="#042907" stroke-width="16" stroke-dasharray="${C*sh.r} ${C}" transform="rotate(-90 46 46)"/></svg><div style="flex:1">${spark(sh.d,[sh.k])}</div></div>`,go:go(sh.d)});
+  // 9 longest dry streak
+  let st=null,cur=[];const runs=new Map();FULL.forEach((d,j)=>{const adj=cur.length&&d.i===cur[cur.length-1].i+1;if(d.t<AVG){cur=adj?[...cur,d]:[d];const mean=a=>a.reduce((s,d)=>s+d.t,0)/a.length;if(!st||cur.length>st.length||(cur.length===st.length&&mean(cur)<mean(st)))st=cur;if(cur.length>=6)runs.set(cur[0].y,cur)}else cur=[]});
+  const stS=new Set(st);const other=[...runs.values()].filter(r=>r.length===st.length&&r[0]!==st[0]);
+  cards.push({c:'strawc',t:'הרצף השחון הארוך',fig:st.length,unit:'עונות',p:`מ־${st[0].lab} ועד ${st[st.length-1].lab}, ${st.length} עונות רצופות מתחת לממוצע. הממוצע באותן שנים: ${(st.reduce((s,d)=>s+d.t,0)/st.length).toFixed(0)} ${mm} לעונה.${other.length?' רצפים באותו אורך, אך מעט גשומים יותר: '+other.map(r=>r[0].lab+' עד '+r[r.length-1].lab).join(', ')+'.':''}`,
+    v:`<div class="strip">${D.map(d=>`<i class="${stS.has(d)?'dryon':''}"></i>`).join('')}</div><div class="stripl"><span>${D[0].y}</span><span>${D[D.length-1].y+1}</span></div>`,go:`<div class="gos">${[st,...other].map(r=>go(r[0],'מ־'+r[0].lab)).join('')}</div>`});
+  $('#recs').innerHTML=cards.map(c=>`<article class="rec ${c.c}"><h3>${c.t}</h3><div><span class="num fig">${f1(c.fig)}</span><span>${c.unit||mm}</span></div><div class="viz">${c.v}</div><p>${c.p}</p>${c.go}</article>`).join('');
+  window.__stats={AVG,AVG_SHEET,wet:w.lab,wm:[wm.v,wm.d.lab],tw:[tw.s,tw.d.lab],dr:dr.map(d=>d.lab),dw:[dw.n,dw.d.lab],ju:ju.map(d=>d.lab),oc:[oc.v,oc.d.lab],sh:[sh.r,sh.d.lab],st:st.map(d=>d.lab),MAVG,MSUM,nM:MFULL.length};
+})();
+
+/* ---------- months ---------- */
+(function(){
+  const mx=Math.max(...MAVG);const top3=MAVG.slice(2,5).reduce((a,b)=>a+b,0)/MSUM;
+  $('#mlead').innerHTML=`הטיפה מציגה כמה גשם יורד בממוצע בכל חודש. דצמבר, ינואר ופברואר מביאים יחד ${Math.round(top3*100)}% מגשמי העונה. ינואר הוא החודש הגשום ביותר.`;
+  $('#mavg').innerHTML=MAVG.map((v,k)=>{const s=Math.max(10,Math.sqrt(v/mx)*100);
+    return `<div class="ma"><div class="d"><svg style="width:${s}%" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C13 14 4 22 4 31a16 16 0 0 0 32 0C36 22 27 14 20 2z" fill="${k>=2&&k<=4?'#e1e5c3':'#87af73'}"/></svg></div><span class="num v">${v.toFixed(1)}</span><span class="p">${(v/MSUM*100).toFixed(v/MSUM<.01?1:0)}%</span><span class="m">${MSHORT[k]}</span></div>`}).join('');
+  $('#mrl').innerHTML=MREC.map(r=>`<button data-go="${r.d.y}"><b>${MONTHS[r.k]} ${calY(r.d,r.k)}</b><span><span class="num">${f1(r.v)}</span> <small>${mm}</small></span></button>`).join('');
+})();
+
+/* ---------- table ---------- */
+(function(){
+  let key='y',dir=1,flt='';
+  const cols=[['y','עונה'],['t','סה״כ'],...MONTHS.map((m,k)=>[k,MSHORT[k]])];
+  const norm=s=>s.replace(/["'״׳\s]/g,'');
+  function draw(){
+    $('#tbl thead').innerHTML='<tr>'+cols.map(([k,l])=>`<th scope="col" ${key===k?`aria-sort="${dir>0?'ascending':'descending'}"`:''}><button data-k="${k}">${l}${key===k?(dir>0?' ▲':' ▼'):''}</button></th>`).join('')+'</tr>';
+    const val=d=>key==='y'?d.y:key==='t'?d.t:(d.m&&d.m[key]!=null?d.m[key]:-1);
+    const f=norm(flt);
+    const rows=D.filter(d=>!f||norm(d.lab).includes(f)||String(d.y+1).includes(f)||norm(d.h).includes(f)).sort((a,b)=>(val(a)-val(b))*dir||a.y-b.y);
+    $('#tbl tbody').innerHTML=rows.map(d=>`<tr data-y="${d.y}" data-go="${d.y}" class="${SEL===d?'sel':''}"><th scope="row">${d.lab}${d.part?' · חלקי':''}<small>${d.h}${d.nah?' · נאחביר':''}</small></th><td class="tt">${f1(d.t)}</td>`+
+      (d.m?d.m.map((v,k)=>v==null?'<td class="na"></td>':`<td class="${MREC[k].d===d?'rc':''}" style="background:rgba(135,175,115,${Math.min(1,v/220).toFixed(2)})">${f1(v)}</td>`).join(''):'<td class="na" colspan="9" style="text-align:right;font-family:var(--text);padding-right:14px">סך עונתי בלבד, אין פירוט חודשי</td>')+`</tr>`).join('')||`<tr><td colspan="11" style="padding:24px;font-family:var(--text)">לא נמצאה עונה מתאימה</td></tr>`;
+    $('#tcnt').textContent=rows.length===D.length?`${D.length} עונות`:`${rows.length} מתוך ${D.length} עונות`;
+  }
+  $('#tbl thead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=isNaN(b.dataset.k)?b.dataset.k:+b.dataset.k;if(key===k)dir=-dir;else{key=k;dir=k==='y'?1:-1}draw()});
+  $('#tf').addEventListener('input',e=>{flt=e.target.value;draw()});
+  draw();
+})();
+
+/* ---------- about ---------- */
+$('#about').innerHTML=[
+ `המקור: "טבלת גשמים בארי", ${D.length} עונות גשם מאוקטובר עד יוני, מ־${D[0].lab} ועד ${D[D.length-1].lab}. כל הערכים במילימטרים.`,
+ `בשלוש העונות הראשונות רשום בטבלה רק הסך העונתי, עם הציון "נאחביר". הפירוט החודשי מתחיל ב־1949/50.`,
+ `הממוצע באתר, ${AVG.toFixed(1)} ${mm}, מחושב על ${FULL.length} העונות המלאות. בטבלת המקור רשום ממוצע ${AVG_SHEET.toFixed(1)} ${mm}, שכולל גם את שתי העונות החלקיות: 2023/24 ו־2025/26.`,
+ `ממוצעי החודשים מחושבים על ${MFULL.length} העונות המלאות שיש להן רישום חודשי. תא ריק בטבלה נספר כאפס בסכום, כמו בטבלת המקור, ומוצג באתר כ"אין רישום".`,
+ `שלוש שגיאות הקלדה בתוויות השנים תוקנו: בשכ"ט (תשכ"ט), 1193-4 (1993/94) ו־1001-2 (2001/02). המספרים עצמם לא שונו.`
+].map(t=>`<li>${t}</li>`).join('');
+
+/* ---------- search ---------- */
+(function(){
+  const q=$('#q'),box=$('#res');let items=[],act=0;
+  const norm=s=>s.replace(/["'״׳\s]/g,'');
+  function find(s){s=s.trim();if(!s)return[];
+    const mi=MONTHS.findIndex(m=>s.includes(m)||s.includes(m.slice(0,3)));const num=(s.match(/\d{2,4}/)||[])[0];
+    const heb=norm(s.replace(/[\d\/\-.]/g,''));let out=[];
+    if(num&&num.length===4){const Y=+num;if(mi>=0){const d=byY.get(mi<3?Y:Y-1);if(d)out=[{d,k:mi}]}else out=D.filter(d=>d.y===Y||d.y+1===Y).map(d=>({d}))}
+    else if(num){out=D.filter(d=>String(d.y).includes(num)||String(d.y+1).endsWith(num)).map(d=>({d}))}
+    else if(mi>=0){out=[{d:MREC[mi].d,k:mi,rec:1}]}
+    else if(heb.length>=2){out=D.filter(d=>norm(d.h).startsWith(heb)).map(d=>({d}))}
+    return out.slice(0,8)}
+  function show(){items=find(q.value);act=0;
+    if(!q.value.trim()){box.classList.remove('open');q.setAttribute('aria-expanded','false');return}
+    box.innerHTML=items.length?items.map((r,j)=>`<button role="option" class="${j===0?'act':''}" data-j="${j}"><b>${r.d.lab} · ${r.d.h}</b><small>${r.k!=null&&r.d.m&&r.d.m[r.k]!=null?(r.rec?'שיא ':'')+MONTHS[r.k]+' '+calY(r.d,r.k)+': '+f1(r.d.m[r.k]):f1(r.d.t)} ${mm}</small></button>`).join(''):`<div class="none">לא נמצא. נסו שנה כמו 1975, שנה עברית כמו תשל״ה, או חודש ושנה.</div>`;
+    box.classList.add('open');q.setAttribute('aria-expanded','true')}
+  function pick(j){const r=items[j];if(!r)return;box.classList.remove('open');q.value='';q.blur();select(r.d.y,{scroll:true})}
+  q.addEventListener('input',show);q.addEventListener('focus',show);
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pick(act)}else if(e.key==='Escape'){box.classList.remove('open')}
+    else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!items.length)return;act=(act+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;box.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('act',j===act))}});
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.j)});
+  document.addEventListener('click',e=>{if(!e.target.closest('.search'))box.classList.remove('open')});
+})();
+
+/* ---------- nav state ---------- */
+(function(){
+  const links=[...document.querySelectorAll('.chips a')];const secs=links.map(a=>$(a.getAttribute('href')));
+  const upd=()=>{const y=scrollY+innerHeight*.35;let k=-1;secs.forEach((s,j)=>{if(s.offsetTop<=y)k=j});
+    links.forEach((a,j)=>{const on=j===k;if(on&&!a.classList.contains('on'))a.scrollIntoView({block:'nearest',inline:'center'});a.classList.toggle('on',on)});};
+  addEventListener('scroll',upd,{passive:true});upd();
+})();
+
+/* ---------- start ---------- */
+(function(){const m=location.hash.match(/^#(\d{4})$/);const d=m&&byY.get(+m[1]);
+  select(d?d.y:FULL[FULL.length-1].y,{silent:!d});if(d)setTimeout(()=>$('#ona').scrollIntoView(),60)})();
+</script>
+</body>
+</html>
