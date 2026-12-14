@@ -14,6 +14,10 @@
 - `.github/workflows/update-rain.yml` : מריץ את `update.py` פעם ביום ובכל העלאה ל-`data/inbox/`.
 - `scripts/build.py` : בונה את `index.html` בשורש. **לא לערוך את index.html ביד.**
 
+## מקטעים מיוחדים
+- "גשם לפי הזמנה" (`#hazmana`): תרשים לפי בחירת המשתמש (חודשים, טווח עונות, סינון, סוג תרשים). עונה חלקית לא נכנסת לממוצע, לדירוג ולהתפלגות.
+- הורדות: כל הטבלה כ-CSV או JSON, ותוצאת הבחירה כ-CSV. הקבצים נוצרים בדפדפן, בלי בקשת רשת.
+
 ## פקודות
 - עדכון נתונים: להחליף את `data/rain-source.xlsx`, ואז `python3 scripts/xlsx_to_json.py && python3 scripts/build.py`
 - עדכון מהאתר של הקיבוץ: `python3 scripts/update.py` (או `python3 scripts/update.py קובץ-שמור.mht`)

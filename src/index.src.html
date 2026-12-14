@@ -263,8 +263,8 @@ td.na{color:#9aa58f}
 .tnote{font-size:15px;margin-top:12px;color:var(--forest);display:flex;flex-wrap:wrap;gap:4px 18px}
 
 /* ---------- custom query ---------- */
-.qb{margin-top:24px;background:var(--cream);border-radius:var(--r);padding:18px 16px;display:grid;gap:18px}
-@media(min-width:900px){.qb{grid-template-columns:1.25fr 1fr;gap:20px 30px;padding:22px 24px}}
+.qb{margin-top:24px;background:var(--cream);border:3px solid var(--ink);border-radius:var(--r);padding:18px 16px;display:grid;gap:18px}
+@media(min-width:900px){.qb{grid-template-columns:1fr 1fr;gap:20px 34px;padding:22px 26px}.qb .wide{grid-column:1/-1}}
 .qg h3{font-family:var(--disp);font-weight:700;font-size:19px;line-height:1.2}
 .qg .k{font-size:15px;color:var(--forest)}
 .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
@@ -272,26 +272,36 @@ td.na{color:#9aa58f}
 .opt:hover{background:var(--mist)}
 .opt[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
 .rng{display:flex;align-items:center;gap:8px;margin-top:9px;font-weight:700}
-.rng select{flex:1;min-width:0;max-width:170px;height:44px;border-radius:99px;border:2px solid var(--ink);background:var(--white);padding:0 14px;font-family:var(--disp);font-weight:700;font-size:17px;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none}
+.rng select{flex:1;min-width:0;max-width:190px;height:44px;border-radius:99px;border:2px solid var(--ink);padding:0 16px 0 38px;font-family:var(--disp);font-weight:700;font-size:17px;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none;
+  background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5l5.5 5.5 5.5-5.5' fill='none' stroke='%23042907' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat left 15px center/13px}
+.qbf{display:flex;justify-content:flex-end}
 .qres{margin-top:26px}
 .qres h3{font-family:var(--disp);font-weight:700;font-size:clamp(24px,4.6vw,36px);line-height:1.1}
 .qstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 @media(min-width:800px){.qstats{grid-template-columns:repeat(4,1fr);gap:12px}}
 .qstats .stat{padding:12px 14px 10px}
 .qstats .stat .num{font-size:clamp(28px,5.4vw,42px)}
-.qread{min-height:34px;margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-weight:700}
-.qread .num{font-size:24px}
+.stat.straw{background:var(--straw);color:var(--ink)} .stat.straw .num{color:var(--ink)} .stat.straw p{color:var(--ink)}
+.qread{min-height:48px;margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-weight:700}
+.qread .num{font-size:30px;line-height:1}
+.qread .ry{font-family:var(--disp);font-size:22px}
 .qread .cmp{color:var(--green)}
 .qread .go,.dl{background:var(--ink);color:var(--cream);border:0;border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px;min-height:40px}
 .qread .go:hover,.dl:hover{background:var(--green)}
 .qchart{margin-top:6px;background:var(--white);border:3px solid var(--ink);border-radius:var(--r);overflow:hidden}
 .qchart svg{display:block;width:100%;height:auto;touch-action:pan-y}
-.qchart text{font-family:var(--disp);font-weight:500;font-size:13px;fill:var(--forest)}
+.qchart text{font-family:var(--disp);font-weight:500;font-size:13px;fill:var(--green)}
+.qchart text.ax{fill:var(--forest)}
+.qchart text.pk{fill:var(--ink);font-weight:700}
+@media(min-width:800px){.qchart text{font-size:15px}}
 .qchart .hit{fill:transparent;cursor:pointer;outline:none}
+.qchart .hit:hover{fill:rgba(135,175,115,.2)}
 .qchart .hit:focus-visible{stroke:var(--straw);stroke-width:3}
-.qchart .hit:hover,.qchart .hit.on{fill:rgba(135,175,115,.22)}
+.qchart .mk.on{stroke:var(--straw);stroke-width:4;paint-order:stroke}
+.qchart circle.mk{opacity:0}.qchart circle.mk.show,.qchart circle.mk.on{opacity:1}
 .qempty{padding:34px 20px;font-size:18px;font-weight:700;text-align:center}
-.qfoot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:14px}
+.qcap{font-size:15px;color:var(--forest);margin-top:12px}
+.qfoot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:10px}
 .qfoot .legend{margin-top:0;flex:1;min-width:220px}
 .legend i.ln{width:22px;height:0;border-radius:0;border-top:3px solid var(--straw)}
 .legend i.dsh{width:22px;height:0;border-radius:0;border-top:2px dashed var(--ink)}
@@ -459,10 +469,12 @@ footer img{width:100%;height:auto;border-radius:18px;display:block}
     <h2>גשם לפי הזמנה</h2>
     <p class="lead">בוחרים חודשים, טווח עונות וסוג תרשים, והתמונה מתעדכנת מיד. הכול מחושב מאותה טבלה.</p>
     <div class="qb" id="qb">
-      <div class="qg"><h3>אילו חודשים</h3><p class="k">אפשר לסמן כמה חודשים יחד. הערך של כל עונה הוא הסכום שלהם.</p><div class="opts" id="qmon"></div></div>
-      <div class="qg"><h3>אילו עונות</h3><div class="rng"><label class="sr" for="qfrom">מעונה</label><select id="qfrom"></select><span>עד</span><label class="sr" for="qto">עד עונה</label><select id="qto"></select></div><div class="opts" id="qspan"></div></div>
-      <div class="qg"><h3>איך מציגים</h3><div class="opts" id="qtype"></div></div>
-      <div class="qg"><h3>מה להדגיש</h3><div class="opts" id="qflt"></div></div>
+      <div class="qg wide"><h3>אילו חודשים</h3><p class="k">אפשר לסמן כמה חודשים יחד. הערך של כל עונה הוא הסכום שלהם.</p><div class="opts" id="qmon"></div></div>
+      <div class="qg"><h3>אילו עונות</h3><div class="rng"><span>מ־</span><label class="sr" for="qfrom">מעונה</label><select id="qfrom"></select><span>עד</span><label class="sr" for="qto">עד עונה</label><select id="qto"></select></div><div class="opts" id="qspan"></div></div>
+      <div class="qg"><h3>סינון</h3><div class="opts" id="qflt"></div></div>
+      <div class="qg"><h3>סוג התרשים</h3><div class="opts" id="qtype"></div></div>
+      <div class="qg"><h3>קווי עזר</h3><div class="opts" id="qover"></div></div>
+      <div class="qbf wide"><button class="dl lt" id="qreset">איפוס הבחירה</button></div>
     </div>
     <div class="qres" aria-live="polite">
       <h3 id="qtitle"></h3>
@@ -470,7 +482,8 @@ footer img{width:100%;height:auto;border-radius:18px;display:block}
     </div>
     <div class="qread" id="qread"></div>
     <div class="qchart" id="qchart"></div>
-    <div class="qfoot"><div class="legend" id="qleg"></div><button class="dl" id="qcsv">הורדת התוצאה כקובץ CSV</button><button class="dl lt" id="qreset">איפוס</button></div>
+    <p class="qcap" id="qcap"></p>
+    <div class="qfoot"><div class="legend" id="qleg"></div><button class="dl" id="qcsv">הורדת התוצאה כקובץ CSV</button></div>
   </div>
 </section>
 
@@ -761,12 +774,14 @@ const csv=rows=>'﻿'+rows.map(r=>r.map(v=>v==null?'':/[",\n]/.test(String(v))?'
 /* ---------- custom query ---------- */
 (function(){
   const TYPES=[['bars','עמודות'],['line','קו'],['rank','מדורג'],['hist','התפלגות']];
-  const FLT=[['avg','קו הממוצע'],['ma','ממוצע נע של 5 עונות'],['wet','רק מעל הממוצע'],['dry','רק מתחת לממוצע']];
-  const SPANS=[[0,'כל העונות'],[30,'30 האחרונות'],[10,'10 האחרונות']];
+  const FLT=[['','כל העונות בטווח'],['wet','רק מעל הממוצע'],['dry','רק מתחת לממוצע']];
+  const OVER=[['avg','קו הממוצע'],['ma','ממוצע נע של 5 עונות']];
+  const SPANS=[[0,'מההתחלה'],[30,'30 האחרונות'],[10,'10 האחרונות']];
+  const COL=[['#d9b23c','פחות מ־60% מהממוצע'],['#87af73','מתחת לממוצע'],['#46763d','מעל הממוצע'],['#042907','מעל 150% מהממוצע']];
   const def=()=>({mon:MONTHS.map(()=>true),a:0,b:D.length-1,type:'bars',avg:true,ma:false,only:''});
-  let S=def(),pick=null,W=0,rows=[],bins=[];
+  let S=def(),W=0,rows=[],bins=[],avg=0;
   const allM=()=>S.mon.every(Boolean);
-  const opt=(k,l,on)=>`<button class="opt" data-k="${k}" aria-pressed="${on}">${l}</button>`;
+  const opt=(k,l,on,dis)=>`<button class="opt" data-k="${k}" aria-pressed="${on}" ${dis?'disabled style="opacity:.4;cursor:default"':''}>${l}</button>`;
   const sel=on=>D.map((d,j)=>`<option value="${j}" ${j===on?'selected':''}>${d.lab}</option>`).join('');
   function monTxt(){if(allM())return'גשם עונתי';const on=S.mon.map((v,k)=>v?k:-1).filter(k=>k>=0);
     const run=on.every((k,j)=>!j||k===on[j-1]+1);
@@ -775,87 +790,94 @@ const csv=rows=>'﻿'+rows.map(r=>r.map(v=>v==null?'':/[",\n]/.test(String(v))?'
     return'גשם ב'+on.slice(0,-1).map(k=>MONTHS[k]).join(', ')+' ו'+MONTHS[on[on.length-1]]}
   function value(d){if(allM())return d.t;if(!d.m)return null;let s=0,any=false;S.mon.forEach((v,k)=>{if(v&&d.m[k]!=null){s+=d.m[k];any=true}});return any?Math.round(s*10)/10:null}
   function nice(mx,n){const raw=mx/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
+  const ci=q=>q<.6?0:q<1?1:q<1.5?2:3;
   function controls(){
     $('#qmon').innerHTML=opt('all','כל העונה',allM())+MONTHS.map((m,k)=>opt(k,m,!allM()&&S.mon[k])).join('');
     $('#qfrom').innerHTML=sel(S.a);$('#qto').innerHTML=sel(S.b);
     $('#qspan').innerHTML=SPANS.map(([n,l])=>opt(n,l,S.b===D.length-1&&S.a===(n?Math.max(0,D.length-n):0))).join('');
     $('#qtype').innerHTML=TYPES.map(([k,l])=>opt(k,l,S.type===k)).join('');
-    $('#qflt').innerHTML=FLT.map(([k,l])=>opt(k,l,k==='avg'?S.avg:k==='ma'?S.ma:S.only===k)).join('');
+    $('#qflt').innerHTML=FLT.map(([k,l])=>opt(k,l,S.only===k)).join('');
+    $('#qover').innerHTML=OVER.map(([k,l])=>opt(k,l,S[k]&&!(k==='ma'&&S.type!=='bars'&&S.type!=='line'),k==='ma'&&S.type!=='bars'&&S.type!=='line')).join('');
   }
   function draw(){
     const box=$('#qchart');W=box.clientWidth||340;
     const all=D.slice(S.a,S.b+1).map(d=>({d,v:value(d)})).filter(r=>r.v!=null);
     const base=all.filter(r=>!r.d.part);
-    const avg=base.length?base.reduce((s,r)=>s+r.v,0)/base.length:0;
-    rows=all.filter(r=>!S.only||r.d.part||(S.only==='wet'?r.v>=avg:r.v<avg));
-    const full=rows.filter(r=>!r.d.part);
-    $('#qtitle').textContent=`${monTxt()}, ${D[S.a].lab} עד ${D[S.b].lab}`+(S.only?(S.only==='wet'?', מעל הממוצע':', מתחת לממוצע'):'');
-    if(!full.length){$('#qstats').innerHTML='';$('#qleg').innerHTML='';$('#qread').innerHTML='';$('#qcsv').hidden=true;box.innerHTML='<p class="qempty">אין עונות מלאות שמתאימות לבחירה. נסו טווח רחב יותר או חודשים אחרים.</p>';return}
-    $('#qcsv').hidden=false;
+    avg=base.length?base.reduce((s,r)=>s+r.v,0)/base.length:0;
+    const keepPart=S.type==='bars'||S.type==='line';
+    rows=all.filter(r=>r.d.part?keepPart&&!S.only:(!S.only||(S.only==='wet'?r.v>=avg:r.v<avg)));
+    const full=rows.filter(r=>!r.d.part),nPart=rows.length-full.length;
+    $('#qtitle').textContent=`${monTxt()}, ${D[S.a].lab} עד ${D[S.b].lab}`+(S.only?(S.only==='wet'?', רק מעל הממוצע':', רק מתחת לממוצע'):'');
+    if(!full.length){$('#qstats').innerHTML='';$('#qleg').innerHTML='';$('#qcap').textContent='';$('#qstats').hidden=$('#qread').hidden=$('#qcsv').hidden=true;box.innerHTML='<p class="qempty">אין עונות מלאות שמתאימות לבחירה. נסו טווח רחב יותר או חודשים אחרים.</p>';return}
+    $('#qstats').hidden=$('#qread').hidden=$('#qcsv').hidden=false;
     const hi=full.reduce((a,r)=>r.v>a.v?r:a),lo=full.reduce((a,r)=>r.v<a.v?r:a);
     const st=(c,v,u,p,go)=>`<${go!=null?'button data-go="'+go+'"':'div'} class="stat ${c}"><span class="num">${v}</span><span class="u">${u}</span><p>${p}</p></${go!=null?'button':'div'}>`;
-    $('#qstats').innerHTML=st('',full.length,'עונות','עונות מלאות בתוצאה')+st('light',f1(Math.round(avg*10)/10),mm,'הממוצע של הבחירה')+st('light',f1(hi.v),mm,'הגבוה ביותר, '+hi.d.lab,hi.d.y)+st('',f1(lo.v),mm,'הנמוך ביותר, '+lo.d.lab,lo.d.y);
-    const big=W>=700,H=big?400:290,mr=big?58:44,ml=big?20:10,mt=22,mb=34,pw=W-mr-ml,ph=H-mt-mb;
+    $('#qstats').innerHTML=st('',full.length,full.length===1?'עונה':'עונות',(S.only?'עונות שעברו את הסינון':'עונות מלאות')+(nPart?', ועוד עונה חלקית':''))+st('light',f1(Math.round(avg*10)/10),mm,S.only?'הממוצע של כל הטווח':'הממוצע של הבחירה')+st('light',f1(hi.v),mm,'הגבוה ביותר, '+hi.d.lab,hi.d.y)+st('straw',f1(lo.v),mm,'הנמוך ביותר, '+lo.d.lab,lo.d.y);
+    const big=W>=700,H=big?400:290,mr=big?60:44,ml=big?20:10,mt=26,mb=34,pw=W-mr-ml,ph=H-mt-mb,base0=mt+ph;
     const esc=t=>String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
-    let g='',leg=[];
-    const frame=(ymax,step,skip)=>{let o='';for(let v=0;v<=ymax+1e-9;v+=step){const y=mt+ph-v/ymax*ph;o+=`<path d="M${ml} ${y}H${ml+pw}" stroke="rgba(4,41,7,.16)"/>`;if(skip==null||Math.abs(y-skip)>17)o+=`<text x="${ml+pw+mr/2}" y="${y+4}" text-anchor="middle">${f1(v)}</text>`}return o};
+    let g='',leg=[],cap='';const used=new Set();
+    const frame=(ymax,step,skip)=>{let o='';for(let v=0;v<=ymax+1e-9;v+=step){const y=base0-v/ymax*ph;o+=`<path d="M${ml} ${y}H${ml+pw}" stroke="rgba(4,41,7,.16)"/>`;if(skip==null||Math.abs(y-skip)>14)o+=`<text x="${ml+pw+mr/2}" y="${y+5}" text-anchor="middle">${f1(v)}</text>`}return o};
+    const pillar=(x,w,h,fill,j,extra='')=>{const q=Math.min(w/2,12,h);return h>0?`<path class="mk" data-b="${j}" d="M${x} ${base0}V${base0-h+q}a${q} ${q} 0 0 1 ${q} ${-q}h${w-2*q}a${q} ${q} 0 0 1 ${q} ${q}V${base0}z" fill="${fill}" ${extra}/>`:''};
+    const avgPill=(x,y,t)=>{const lw=big?52:40;return`<rect x="${x-lw/2}" y="${y-11}" width="${lw}" height="22" rx="11" fill="#042907"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:#e1e5c3;font-weight:700">${t}</text>`};
     if(S.type==='hist'){
       const mx=Math.max(...full.map(r=>r.v)),step=nice(mx||1,big?16:11),nb=Math.max(1,Math.floor(mx/step)+1);
       bins=Array.from({length:nb},(_,j)=>({lo:j*step,hi:(j+1)*step,rs:[]}));full.forEach(r=>bins[Math.min(nb-1,Math.floor(r.v/step))].rs.push(r));
-      const cmax=Math.max(...bins.map(b=>b.rs.length)),cs=Math.max(1,nice(cmax,4)),ym=Math.ceil(cmax/cs)*cs,bw=pw/nb;
+      const cmax=Math.max(...bins.map(b=>b.rs.length)),cs=Math.max(1,nice(cmax,4)),ym=Math.ceil(cmax/cs)*cs,bw=pw/nb,XV=v=>ml+pw-v/(nb*step)*pw,lab=Math.ceil(nb/(big?16:7));
       g+=frame(ym,cs);
-      bins.forEach((b,j)=>{const x=ml+pw-(j+1)*bw,h=b.rs.length/ym*ph,y=mt+ph-h,w=Math.max(2,bw-4),r=Math.min(10,w/2,h);
-        if(h>0)g+=`<path d="M${x+2} ${mt+ph}V${y+r}a${r} ${r} 0 0 1 ${r} ${-r}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}V${mt+ph}z" fill="${avg>=b.lo&&avg<b.hi?'#042907':'#46763d'}"/>`;
-        if(j%Math.ceil(nb/(big?16:7))===0)g+=`<text x="${x+bw}" y="${H-12}" text-anchor="middle">${f1(b.lo)}</text>`;
-        g+=`<rect class="hit" data-j="${j}" x="${x}" y="${mt}" width="${bw}" height="${ph}" tabindex="0" role="button" aria-label="${f1(b.lo)} עד ${f1(b.hi)} מילימטר: ${b.rs.length} עונות"/>`});
-      leg=[['<i style="background:#46763d"></i>','מספר העונות בכל טווח של '+f1(step)+' '+mm+'. הציר התחתון במילימטרים'],['<i style="background:#042907"></i>','הטווח שבו נמצא הממוצע']];
+      bins.forEach((b,j)=>{const k=ci(avg?(b.lo+b.hi)/2/avg:1);used.add(k);g+=pillar(XV(b.hi)+2,Math.max(2,bw-4),b.rs.length/ym*ph,COL[k][0],j);
+        if(j%lab===0)g+=`<text class="ax" x="${XV(b.lo)}" y="${H-11}" text-anchor="middle">${f1(b.lo)}</text>`});
+      if(nb%lab===0)g+=`<text class="ax" x="${XV(nb*step)+(big?0:12)}" y="${H-11}" text-anchor="middle">${f1(nb*step)}</text>`;
+      if(S.avg){const x=XV(avg);g+=`<path d="M${x} ${mt-4}V${base0}" stroke="#fff" stroke-width="5" opacity=".85"/><path d="M${x} ${mt-4}V${base0}" stroke="#042907" stroke-width="2" stroke-dasharray="6 5"/>`+avgPill(Math.max(ml+26,Math.min(ml+pw-26,x)),mt-12+11,Math.round(avg));leg.push(['<i class="dsh"></i>','הממוצע, '+f1(Math.round(avg*10)/10)+' '+mm])}
+      bins.forEach((b,j)=>{g+=`<rect class="hit" data-j="${j}" x="${XV(b.hi)}" y="${mt}" width="${bw}" height="${ph}" tabindex="0" role="button" aria-label="${f1(b.lo)} עד ${f1(b.hi)} מילימטר: ${b.rs.length} עונות"/>`});
+      cap=`כל עמוד סופר כמה עונות נפלו בטווח של ${f1(step)} ${mm}. למטה: מילימטרים. מימין: מספר העונות.`;
     }else{
       if(S.type==='rank')rows=[...rows].sort((a,b)=>b.v-a.v);
-      const n=rows.length,mx=Math.max(...rows.map(r=>r.v),avg),step=nice(mx||1,big?6:4),ym=Math.ceil((mx||1)/step)*step,bw=pw/n;
-      const X=j=>ml+pw-(j+.5)*bw,Y=v=>mt+ph-v/ym*ph;
+      const n=rows.length,mx=Math.max(...rows.map(r=>r.v),avg),step=nice(mx||1,big?6:4),ym=Math.ceil((mx*1.04||1)/step)*step,bw=pw/n;
+      const X=j=>ml+pw-(j+.5)*bw,Y=v=>base0-v/ym*ph;
       g+=frame(ym,step,S.avg?Y(avg):null);
-      const col=r=>{const q=avg?r.v/avg:1;return q<.6?'#d9b23c':q<1?'#87af73':q<1.5?'#46763d':'#042907'};
+      const kOf=r=>ci(avg?r.v/avg:1);
       if(S.type==='line'){
-        let dpath='',pen=false,prev=null;rows.forEach((r,j)=>{const gap=prev!=null&&r.d.i!==prev+1;dpath+=(pen&&!gap?'L':'M')+X(j).toFixed(1)+' '+Y(r.v).toFixed(1);pen=true;prev=r.d.i});
+        let dpath='',prev=null;rows.forEach((r,j)=>{dpath+=(prev!=null&&r.d.i===prev+1?'L':'M')+X(j).toFixed(1)+' '+Y(r.v).toFixed(1);prev=r.d.i});
         g+=`<path d="${dpath}" fill="none" stroke="#46763d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
-        if(n<=45)rows.forEach((r,j)=>{g+=`<circle cx="${X(j)}" cy="${Y(r.v)}" r="${n<=20?5:3.5}" fill="${r.d.part?'#fff':col(r)}" stroke="#042907" stroke-width="${r.d.part?2:0}"/>`});
-        leg=[['<i class="ln" style="border-color:#46763d"></i>',monTxt()+' בכל עונה']];
+        rows.forEach((r,j)=>{g+=`<circle class="mk ${n<=45?'show':''}" data-b="${j}" cx="${X(j)}" cy="${Y(r.v)}" r="${n<=20?6:n<=45?4:5}" fill="${r.d.part?'#fff':COL[kOf(r)][0]}" ${r.d.part?'stroke="#87af73" stroke-width="2"':''}/>`;if(n<=45&&!r.d.part)used.add(kOf(r))});
+        leg.push(['<i class="ln" style="border-color:#46763d"></i>',monTxt()+' בכל עונה']);
       }else{
-        const w=Math.max(1.5,bw-(bw>14?4:bw>6?2:1));
-        rows.forEach((r,j)=>{const h=Math.max(r.v>0?2:0,r.v/ym*ph),x=X(j)-w/2,y=mt+ph-h,q=Math.min(w/2,10,h);
-          if(h>0)g+=`<path d="M${x} ${mt+ph}V${y+q}a${q} ${q} 0 0 1 ${q} ${-q}h${w-2*q}a${q} ${q} 0 0 1 ${q} ${q}V${mt+ph}z" fill="${r.d.part?'url(#qhatch)':col(r)}" ${r.d.part?'stroke="#87af73"':''}/>`});
-        leg=[['<i style="background:#d9b23c"></i>','פחות מ־60% מהממוצע'],['<i style="background:#87af73"></i>','מתחת לממוצע'],['<i style="background:#46763d"></i>','מעל הממוצע'],['<i style="background:#042907"></i>','מעל 150%']];
-        if(rows.some(r=>r.d.part))leg.push(['<i style="background:repeating-linear-gradient(45deg,#87af73 0 2px,#fff 2px 4px);outline:1px solid #87af73"></i>','עונה חלקית']);
+        const w=Math.max(1.5,Math.min(64,bw-(bw>14?4:bw>6?2:1)));
+        rows.forEach((r,j)=>{if(!r.d.part)used.add(kOf(r));g+=pillar(X(j)-w/2,w,Math.max(r.v>0?2:0,r.v/ym*ph),r.d.part?'url(#qhatch)':COL[kOf(r)][0],j,r.d.part?'stroke="#87af73"':'')});
       }
+      if(nPart)leg.push(['<i style="background:repeating-linear-gradient(45deg,#87af73 0 2px,#fff 2px 4px);outline:1px solid #87af73"></i>','עונה חלקית']);
       if(S.ma&&S.type!=='rank'){let dp='';rows.forEach((r,j)=>{if(j<4)return;const win=rows.slice(j-4,j+1);if(win.some(x=>x.d.part))return;const m=win.reduce((s,x)=>s+x.v,0)/5;dp+=(dp?'L':'M')+X(j).toFixed(1)+' '+Y(m).toFixed(1)});
         if(dp){g+=`<path d="${dp}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="${dp}" fill="none" stroke="#d9b23c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;leg.push(['<i class="ln"></i>','ממוצע נע של 5 עונות'])}}
-      if(S.avg){const y=Y(avg),lw=big?50:40;g+=`<path d="M${ml} ${y}H${ml+pw}" stroke="#042907" stroke-width="2" stroke-dasharray="6 5"/><rect x="${ml+pw+(mr-lw)/2}" y="${y-10}" width="${lw}" height="20" rx="10" fill="#042907"/><text x="${ml+pw+mr/2}" y="${y+4.5}" text-anchor="middle" style="fill:#e1e5c3;font-weight:700">${Math.round(avg)}</text>`;leg.push(['<i class="dsh"></i>','הממוצע של הבחירה, '+f1(Math.round(avg*10)/10)+' '+mm])}
+      if(S.avg){const y=Y(avg);g+=`<path d="M${ml} ${y}H${ml+pw}" stroke="#fff" stroke-width="5" opacity=".85"/><path d="M${ml} ${y}H${ml+pw}" stroke="#042907" stroke-width="2" stroke-dasharray="6 5"/>`+avgPill(ml+pw+mr/2,y,Math.round(avg));leg.push(['<i class="dsh"></i>',(S.only?'הממוצע של כל הטווח, ':'הממוצע של הבחירה, ')+f1(Math.round(avg*10)/10)+' '+mm])}
+      const pj=rows.indexOf(hi);if(pj>=0&&!(S.avg&&Math.abs(Y(hi.v)-13-Y(avg))<16)){const px=Math.max(ml+24,Math.min(ml+pw-24,X(pj)));g+=`<text class="pk" x="${px}" y="${Math.max(14,Y(hi.v)-8)}" text-anchor="middle">${f1(hi.v)}</text>`}
       const every=S.type==='rank'?(n>40?10:n>16?5:1):(n>50?10:n>24?5:n>12?2:1);
       rows.forEach((r,j)=>{const show=S.type==='rank'?(j===0||(j+1)%every===0):((r.d.y+1)%every===0||n<=12);
-        if(show)g+=`<text x="${X(j)}" y="${H-12}" text-anchor="middle">${S.type==='rank'?j+1:(n<=12?String(r.d.y).slice(2)+'/'+String(r.d.y+1).slice(2):r.d.y+1)}</text>`;
+        if(show)g+=`<text class="ax" x="${X(j)}" y="${H-11}" text-anchor="middle">${S.type==='rank'?j+1:(n<=12?String(r.d.y).slice(2)+'/'+String(r.d.y+1).slice(2):r.d.y+1)}</text>`;
         g+=`<rect class="hit" data-j="${j}" x="${X(j)-bw/2}" y="${mt}" width="${bw}" height="${ph}" tabindex="${n<=30?0:-1}" role="button" aria-label="עונת ${r.d.lab}: ${f1(r.v)} מילימטר"/>`});
-      if(S.type==='rank')leg.unshift(['','מימין לשמאל: מהגשומה ביותר לשחונה ביותר']);
+      cap=S.type==='rank'?'העונות מסודרות מימין לשמאל, מהגשומה ביותר לשחונה ביותר. המספרים למטה הם המקום בדירוג.':S.only?'מוצגות רק העונות שעברו את הסינון, ולכן יש דילוגים בציר הזמן.':'';
     }
+    leg=[...[...used].sort().map(k=>[`<i style="background:${COL[k][0]}"></i>`,COL[k][1]]),...leg];
     box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc($('#qtitle').textContent)}"><defs><pattern id="qhatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><rect width="2.5" height="5" fill="#87af73"/></pattern></defs>${g}</svg>`;
     $('#qleg').innerHTML=leg.map(([i,t])=>`<span>${i}${t}</span>`).join('');
+    $('#qcap').textContent=cap;$('#qcap').hidden=!cap;
     read(null);
   }
   function read(j){
-    box_on(j);
-    if(j==null){$('#qread').innerHTML='<span class="cmp">געו בעמודה או בנקודה כדי לראות את הערך שלה.</span>';return}
-    if(S.type==='hist'){const b=bins[j];$('#qread').innerHTML=`<span><span class="num">${f1(b.lo)}</span> עד <span class="num">${f1(b.hi)}</span> ${mm}</span><span class="cmp">${b.rs.length} עונות${b.rs.length&&b.rs.length<=4?': '+b.rs.map(r=>r.d.lab).join(', '):''}</span>`;return}
-    const r=rows[j],full=rows.filter(x=>!x.d.part),avg=full.reduce((s,x)=>s+x.v,0)/full.length;
-    $('#qread').innerHTML=`<span class="ry" style="font-family:var(--disp)">${r.d.lab} · ${r.d.h}</span><span>${N(r.v)} ${mm}</span><span class="cmp">${r.d.part?'עונה חלקית':avg?Math.round(r.v/avg*100)+'% מהממוצע של הבחירה':''}</span><button class="go" data-go="${r.d.y}">לעונה מקרוב</button>`;
+    document.querySelectorAll('#qchart .mk').forEach(h=>h.classList.toggle('on',j!=null&&+h.dataset.b===j));
+    if(j==null){$('#qread').innerHTML=`<span class="cmp">${S.type==='line'?'געו בתרשים כדי לראות את הערך של כל עונה.':'געו בעמוד כדי לראות את הערך שלו.'}</span>`;return}
+    if(S.type==='hist'){const b=bins[j];$('#qread').innerHTML=`<span><span class="num">${f1(b.lo)}</span> עד <span class="num">${f1(b.hi)}</span> ${mm}</span><span class="cmp">${b.rs.length===1?'עונה אחת':b.rs.length+' עונות'}${b.rs.length&&b.rs.length<=4?': '+b.rs.map(r=>r.d.lab).join(', '):''}</span>`;return}
+    const r=rows[j];
+    $('#qread').innerHTML=`<span class="ry">${r.d.lab} · ${r.d.h}</span><span>${N(r.v)} ${mm}</span><span class="cmp">${r.d.part?'עונה חלקית':avg?Math.round(r.v/avg*100)+'% מהממוצע':''}</span><button class="go" data-go="${r.d.y}">לעונה מקרוב</button>`;
   }
-  function box_on(j){document.querySelectorAll('#qchart .hit').forEach(h=>h.classList.toggle('on',j!=null&&+h.dataset.j===j))}
   const upd=()=>{controls();draw()};
-  $('#qmon').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const k=b.dataset.k;
-    if(k==='all')S.mon=S.mon.map(()=>true);else{if(allM())S.mon=S.mon.map((_,j)=>j===+k);else S.mon[+k]=!S.mon[+k];if(!S.mon.some(Boolean))S.mon=S.mon.map(()=>true)}upd()});
+  const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled){f(b.dataset.k);upd()}});
+  on('#qmon',k=>{if(k==='all')S.mon=S.mon.map(()=>true);else{if(allM())S.mon=S.mon.map((_,j)=>j===+k);else S.mon[+k]=!S.mon[+k];if(!S.mon.some(Boolean))S.mon=S.mon.map(()=>true)}});
+  on('#qspan',k=>{S.b=D.length-1;S.a=+k?Math.max(0,D.length-k):0});
+  on('#qtype',k=>{S.type=k});
+  on('#qflt',k=>{S.only=k});
+  on('#qover',k=>{S[k]=!S[k]});
   $('#qfrom').addEventListener('change',e=>{S.a=+e.target.value;if(S.a>S.b)S.b=S.a;upd()});
   $('#qto').addEventListener('change',e=>{S.b=+e.target.value;if(S.b<S.a)S.a=S.b;upd()});
-  $('#qspan').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const n=+b.dataset.k;S.b=D.length-1;S.a=n?Math.max(0,D.length-n):0;upd()});
-  $('#qtype').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;S.type=b.dataset.k;upd()});
-  $('#qflt').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const k=b.dataset.k;if(k==='avg')S.avg=!S.avg;else if(k==='ma')S.ma=!S.ma;else S.only=S.only===k?'':k;upd()});
   $('#qreset').addEventListener('click',()=>{S=def();upd()});
   const hitOf=e=>{const h=e.target.closest&&e.target.closest('.hit');return h?+h.dataset.j:null};
   $('#qchart').addEventListener('click',e=>{const j=hitOf(e);if(j!=null)read(j)});
