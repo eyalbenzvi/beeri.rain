@@ -36,6 +36,7 @@
   --disp:"Fredoka","Assistant","Arial Hebrew",Arial,sans-serif;
   --text:"Assistant","Arial Hebrew",Arial,sans-serif;
   --r:22px; --topH:104px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -43,6 +44,13 @@ body{margin:0;font-family:var(--text);font-size:17px;line-height:1.55;color:var(
 h1,h2,h3,p{margin:0}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
+/* every pressable answers the finger at once; hover only where there is a real pointer */
+button,[role=button],.chips a,.brand,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button,[role=button],.chips a{transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease}
+button:active:not(:disabled),[role=button]:active,.chips a:active{transform:scale(.97)}
+.bar,.yr,tbody tr,.qchart .hit{transition:none}
+.bar:active,.yr:active,.qchart .hit:active,.nowc.tap:active{transform:none}
+[role=button]{cursor:pointer}
 .num{font-family:var(--disp);font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
 .wrap{max-width:1160px;margin:0 auto;padding:0 18px}
 section{scroll-margin-top:var(--topH);position:relative}
@@ -59,9 +67,11 @@ section{scroll-margin-top:var(--topH);position:relative}
 .search input::placeholder{color:#9db993}
 .search svg{position:absolute;right:14px;top:11px;width:20px;height:20px;pointer-events:none}
 .results{position:absolute;top:48px;right:0;left:0;background:var(--paper);color:var(--ink);border-radius:16px;box-shadow:0 12px 30px rgba(4,41,7,.35);overflow:hidden;display:none;max-height:60vh;overflow-y:auto}
-.results.open{display:block}
+.results.open{display:block;transform-origin:top center;transition:opacity 150ms var(--ease-out),transform 150ms var(--ease-out)}
+@starting-style{.results.open{opacity:0;transform:scale(.97)}}
+.results button.act{background:var(--cream)}
 .results button{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:baseline;padding:12px 16px;background:none;border:0;border-bottom:1px solid var(--cream);text-align:right}
-.results button:hover,.results button.act{background:var(--cream)}
+
 .results .none{padding:14px 16px;color:var(--green)}
 .results small{color:var(--green);font-size:14px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
@@ -86,11 +96,11 @@ section{scroll-margin-top:var(--topH);position:relative}
 .sky canvas{position:absolute;inset:0;width:100%;height:100%}
 .cloud{position:absolute;top:0;left:0;width:100%;height:74px}
 .skyline{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:max(100%,760px);height:auto;display:block}
-.field{position:relative;background:var(--leaf);padding:26px 0 44px;overflow:hidden}
+.field{position:relative;background:var(--leaf);padding:clamp(40px,5vw,56px) 0 44px;overflow:hidden}
 .field>svg{position:absolute;inset:0;width:100%;height:100%}
 .field .wrap{position:relative}
-h1{font-family:var(--disp);font-weight:700;font-size:clamp(64px,17vw,190px);line-height:.9;letter-spacing:-.01em;color:var(--ink)}
-.sub{font-family:var(--disp);font-weight:500;font-size:clamp(18px,3.2vw,28px);margin-top:14px;max-width:26em;line-height:1.3}
+h1{font-family:var(--disp);font-weight:700;font-size:min(calc((100vw - 36px)*.222),190px);line-height:1;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;text-shadow:0 .035em 0 rgba(225,229,195,.55)}
+.sub{font-family:var(--disp);font-weight:500;font-size:clamp(19px,3.2vw,28px);margin-top:clamp(2px,1vw,10px);text-wrap:balance;max-width:26em;line-height:1.3}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
 .stat{background:var(--ink);color:var(--cream);border-radius:var(--r);padding:14px 16px 12px;border:0;text-align:right;display:block}
 .stat .num{font-size:clamp(34px,7vw,56px);line-height:1;color:var(--white)}
@@ -114,7 +124,6 @@ h1{font-family:var(--disp);font-weight:700;font-size:clamp(64px,17vw,190px);line
 .nowc.sc{background:var(--ink);color:var(--cream)}
 .nowc.sc h2,.nowc.sc .big{color:var(--white)}
 .nowc.sc .go{align-self:flex-start;margin-top:auto;background:var(--cream);color:var(--ink);border:0;border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px;min-height:40px}
-.nowc.sc .go:hover{background:var(--white)}
 .dbars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;margin:10px 0 4px;direction:rtl}
 .dbar{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
 .dbar .v{font-family:var(--disp);font-weight:700;font-size:clamp(12px,3.2vw,15px);direction:ltr;height:20px}
@@ -130,13 +139,12 @@ h1{font-family:var(--disp);font-weight:700;font-size:clamp(64px,17vw,190px);line
 .prog u span{position:absolute;top:calc(100% + 2px);right:0;transform:translateX(50%);white-space:nowrap;font-size:13px;font-weight:700;color:var(--straw);text-decoration:none}
 .stat.light{background:var(--cream);color:var(--ink)}
 .stat.light .num{color:var(--ink)} .stat.light p{color:var(--forest)}
-button.stat:hover{transform:translateY(-2px)} button.stat{transition:transform .15s}
 @media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr);gap:14px}}
 
 /* ---------- section heads ---------- */
 .sec{padding:54px 0 60px}
-.sec h2{font-family:var(--disp);font-weight:700;font-size:clamp(34px,6.4vw,60px);line-height:1.02}
-.sec .lead{font-size:19px;max-width:38em;margin-top:10px}
+.sec h2{font-family:var(--disp);font-weight:700;font-size:clamp(34px,6.4vw,60px);line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+.sec .lead{font-size:19px;max-width:38em;margin-top:10px;text-wrap:pretty}
 .dark{background:var(--ink);color:var(--cream)}
 .dark h2{color:var(--white)}
 .mid{background:var(--leaf)}
@@ -153,8 +161,8 @@ button.stat:hover{transform:translateY(-2px)} button.stat{transition:transform .
 @media(min-width:800px){.plot{height:420px;margin:0 64px 0 22px}}
 .bars{position:absolute;inset:0;display:flex;align-items:flex-start;gap:1px}
 .bar{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;position:relative}
-.bar i{position:absolute;top:0;left:0;right:0;height:0;border-radius:0 0 99px 99px;background:var(--c3);transition:height .7s cubic-bezier(.2,.7,.2,1)}
-.bars.in .bar i{height:var(--h)}
+.bar i{position:absolute;top:0;left:0;right:0;height:var(--h);border-radius:0 0 99px 99px;background:var(--c3);clip-path:inset(0 0 100% 0);transition:clip-path .5s var(--ease-out)}
+.bars.in .bar i{clip-path:inset(0 0 0 0)}
 .bar.c1 i{background:var(--c1)}.bar.c2 i{background:var(--c2)}.bar.c3 i{background:var(--c3)}.bar.c4 i{background:var(--c4)}.bar.c5 i{background:var(--c5)}
 .bar.part i{background:repeating-linear-gradient(45deg,var(--leaf) 0 2px,var(--white) 2px 4px);outline:1px solid var(--leaf);outline-offset:-1px}
 .bar.hov::before{content:"";position:absolute;inset:0 -1px;background:rgba(135,175,115,.2)}
@@ -178,7 +186,6 @@ button.stat:hover{transform:translateY(-2px)} button.stat{transition:transform .
 /* ---------- season detail ---------- */
 .pick{display:flex;align-items:center;gap:8px;margin-top:22px}
 .pick button{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--leaf);background:none;color:var(--cream);font-size:24px;line-height:1;font-family:var(--disp)}
-.pick button:hover:not(:disabled){background:var(--green)}
 .pick button:disabled{opacity:.3;cursor:default}
 .pick select{flex:1;min-width:0;height:52px;border-radius:99px;border:2px solid var(--leaf);background:#0d3a13;color:var(--white);padding:0 18px;font-family:var(--disp);font-weight:700;font-size:20px;appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center}
 .dgrid{display:grid;gap:18px;margin-top:20px}
@@ -202,7 +209,7 @@ button.stat:hover{transform:translateY(-2px)} button.stat{transition:transform .
 .tube{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
 .tube .v{font-family:var(--disp);font-weight:700;font-size:clamp(11px,2.9vw,17px);color:var(--white);height:22px;direction:ltr}
 .tube .g{width:100%;max-width:46px;height:clamp(210px,24vw,330px);border:2px solid var(--leaf);border-top:0;border-radius:0 0 14px 14px;position:relative;overflow:hidden;background:rgba(135,175,115,.08)}
-.tube .g b{position:absolute;left:0;right:0;bottom:0;background:var(--leaf);transition:height .6s cubic-bezier(.2,.7,.2,1)}
+.tube .g b{position:absolute;left:0;right:0;bottom:0;background:var(--leaf)}
 .tube.top .g b{background:var(--cream)}
 .tube .g u{position:absolute;left:0;right:0;border-top:2px dashed var(--white);opacity:.75}
 .tube.na .g{border-style:dashed;border-color:#4b6f47;border-top:0;background:none}
@@ -226,7 +233,6 @@ button.stat:hover{transform:translateY(-2px)} button.stat{transition:transform .
 .mh{font-size:13px;font-weight:700;color:var(--cream);text-align:center;margin-top:8px}
 .yr{width:100%;border:0;padding:0;background:none;color:inherit;border-radius:99px;height:26px}
 .yr:nth-of-type(odd){background:rgba(4,41,7,.16)}
-.yr:hover{background:rgba(225,229,195,.25)}
 .yr.sel{background:var(--ink);box-shadow:inset 0 0 0 2px var(--straw)}
 .yr .y{font-family:var(--disp);font-weight:500;font-size:13px;direction:ltr}
 .yr .c{display:flex;align-items:center;justify-content:center;height:100%}
@@ -250,14 +256,13 @@ button.stat:hover{transform:translateY(-2px)} button.stat{transition:transform .
 .rec p{font-size:16px;line-height:1.45}
 .rec .viz{margin:6px 0 4px}
 .rec .go{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--cream);border:0;border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px}
-.rec .go:hover{background:var(--green)}
 .rec.inkc{background:var(--ink);color:var(--cream)} .rec.inkc .fig,.rec.inkc .fig+span{color:var(--straw)} .rec.inkc .go{background:var(--cream);color:var(--ink)}
 .rec.strawc{background:var(--straw)} .rec.strawc .fig,.rec.strawc .fig+span{color:var(--ink)}
 .rec.leafc{background:var(--leaf)} .rec.leafc .fig,.rec.leafc .fig+span{color:var(--ink)}
 .gos{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .hb{display:grid;grid-template-columns:auto 1fr auto;gap:5px 8px;align-items:center;font-size:14px;font-weight:700}
-.hb div{height:18px;border-radius:99px;background:var(--green);min-width:4px}
-.hb div.a{background:repeating-linear-gradient(45deg,var(--leaf) 0 3px,transparent 3px 6px);outline:2px solid var(--leaf);outline-offset:-2px}
+.hb>div>div{height:18px;border-radius:99px;background:var(--green);min-width:4px}
+.hb>div>div.a{background:repeating-linear-gradient(45deg,var(--leaf) 0 3px,transparent 3px 6px);outline:2px solid var(--leaf);outline-offset:-2px}
 .spark{display:flex;align-items:flex-end;gap:2px;height:74px}
 .spark i{flex:1;background:var(--mist);border-radius:3px 3px 0 0;min-height:2px;display:block}
 .spark i.h{background:var(--ink)} .inkc .spark i{background:var(--green)} .inkc .spark i.h{background:var(--straw)}
@@ -288,7 +293,6 @@ button.stat:hover{transform:translateY(-2px)} button.stat{transition:transform .
 .mrl{display:grid;gap:8px;margin-top:12px;grid-template-columns:1fr}
 @media(min-width:640px){.mrl{grid-template-columns:repeat(3,1fr)}}
 .mrl button{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:#0d3a13;border:2px solid var(--green);border-radius:16px;padding:10px 14px;color:var(--cream);text-align:right}
-.mrl button:hover{background:var(--green)}
 .mrl b{font-size:17px}.mrl .num{font-size:22px;color:var(--white)}.mrl small{color:var(--mist);font-size:14px}
 
 /* ---------- table ---------- */
@@ -301,13 +305,12 @@ table{border-collapse:separate;border-spacing:0;width:100%;min-width:600px;font-
 th,td{padding:6px 5px;text-align:center;border-bottom:1px solid var(--cream);white-space:nowrap}
 thead th{position:sticky;top:0;background:var(--ink);color:var(--cream);z-index:3;padding:0}
 thead th button{background:none;border:0;color:inherit;font-weight:700;padding:11px 6px;width:100%;font-size:14px}
-thead th button:hover{color:var(--white)}
 thead th[aria-sort] button{color:var(--straw)}
 tbody th{position:sticky;right:0;background:var(--paper);z-index:2;text-align:right;font-weight:700}
 thead th:first-child{right:0;z-index:4}
 tbody th small{display:block;font-weight:400;color:var(--green);font-size:12px;line-height:1.1}
 tbody tr{cursor:pointer}
-tbody tr:hover th,tbody tr.sel th{background:var(--straw)}
+tbody tr.sel th{background:var(--straw)}
 td{font-family:var(--disp);font-weight:500;direction:ltr;font-variant-numeric:tabular-nums}
 td.tt{font-weight:700;background:var(--cream);border-left:2px solid var(--ink)}
 .swipe{font-weight:700;color:var(--green);font-size:15px}
@@ -319,7 +322,6 @@ td.na{color:#9aa58f}
 /* ---------- fold: secondary content opens on demand ---------- */
 .fold{display:flex;justify-content:center;margin-top:18px}
 .fold button{background:var(--ink);color:var(--cream);border:0;border-radius:99px;padding:10px 22px;font-weight:700;font-size:16px;min-height:44px}
-.fold button:hover{background:var(--forest)}
 .recs:not(.open) .rec.more,.plots:not(.open) .dec.more{display:none}
 .rec p .rest[hidden]{display:none}
 .rec .morep{background:none;border:0;padding:0 2px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:inherit}
@@ -336,7 +338,6 @@ td.na{color:#9aa58f}
 .qg .k{font-size:15px;color:var(--forest)}
 .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .opt{border:2px solid var(--ink);background:var(--white);color:var(--ink);border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px;min-height:40px;line-height:1.2}
-.opt:hover{background:var(--mist)}
 .opt[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
 .rng{display:flex;align-items:center;gap:8px;margin-top:9px;font-weight:700}
 .rng select{flex:1;min-width:0;max-width:190px;height:44px;border-radius:99px;border:2px solid var(--ink);padding:0 16px 0 38px;font-family:var(--disp);font-weight:700;font-size:17px;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none;
@@ -354,7 +355,6 @@ td.na{color:#9aa58f}
 .qread .ry{font-family:var(--disp);font-size:22px}
 .qread .cmp{color:var(--green)}
 .qread .go,.dl{background:var(--ink);color:var(--cream);border:0;border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px;min-height:40px}
-.qread .go:hover,.dl:hover{background:var(--green)}
 .qchart{margin-top:6px;background:var(--white);border:3px solid var(--ink);border-radius:var(--r);overflow:hidden}
 .qchart svg{display:block;width:100%;height:auto;touch-action:pan-y}
 .qchart text{font-family:var(--disp);font-weight:500;font-size:13px;fill:var(--green)}
@@ -362,7 +362,6 @@ td.na{color:#9aa58f}
 .qchart text.pk{fill:var(--ink);font-weight:700}
 @media(min-width:800px){.qchart text{font-size:15px}}
 .qchart .hit{fill:transparent;cursor:pointer;outline:none}
-.qchart .hit:hover{fill:rgba(135,175,115,.2)}
 .qchart .hit:focus-visible{stroke:var(--straw);stroke-width:3}
 .qchart .mk.on{stroke:var(--straw);stroke-width:4;paint-order:stroke}
 .qchart circle.mk{opacity:0}.qchart circle.mk.show,.qchart circle.mk.on{opacity:1}
@@ -373,7 +372,6 @@ td.na{color:#9aa58f}
 .legend i.ln{width:22px;height:0;border-radius:0;border-top:3px solid var(--straw)}
 .legend i.dsh{width:22px;height:0;border-radius:0;border-top:2px dashed var(--ink)}
 .dl.lt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.dl.lt:hover{background:var(--mist)}
 .dls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-inline-start:auto}
 .dls b{font-size:15px}
 
@@ -392,7 +390,40 @@ footer img{width:100%;height:auto;border-radius:18px;display:block}
 .about li{font-size:13px;margin-bottom:6px}
 .totop{position:fixed;left:14px;bottom:14px;z-index:40;width:50px;height:50px;border-radius:50%;background:var(--ink);color:var(--cream);border:3px solid var(--cream);font-size:22px;display:none}
 .totop.show{display:block}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* content that opens on demand arrives softly, a few at a time */
+.recs.open .rec.more,.plots.open .dec.more,.qb{transition:opacity 240ms var(--ease-out),transform 240ms var(--ease-out)}
+@starting-style{.recs.open .rec.more,.plots.open .dec.more,.qb:not([hidden]){opacity:0;transform:translateY(10px)}}
+.recs.open .rec.more:nth-child(5),.plots.open .dec.more:nth-child(2){transition-delay:40ms}
+.recs.open .rec.more:nth-child(6),.plots.open .dec.more:nth-child(3){transition-delay:80ms}
+.recs.open .rec.more:nth-child(n+7),.plots.open .dec.more:nth-child(n+4){transition-delay:120ms}
+/* data that leads somewhere */
+.tap{cursor:pointer}
+.tag.tap::after,.linkish::after{content:" ‹";font-weight:700}
+.dec h3 .tap{text-decoration:underline;text-underline-offset:3px}
+.hb .tap{display:contents}
+.totop{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+@media(hover:hover) and (pointer:fine){
+.results button:hover{background:var(--cream)}
+.nowc.sc .go:hover{background:var(--white)}
+.pick button:hover:not(:disabled){background:var(--green)}
+.yr:hover{background:rgba(225,229,195,.25)}
+.rec .go:hover{background:var(--green)}
+.mrl button:hover{background:var(--green)}
+thead th button:hover{color:var(--white)}
+.fold button:hover{background:var(--forest)}
+.opt:hover{background:var(--mist)}
+.qread .go:hover,.dl:hover{background:var(--green)}
+.qchart .hit:hover{fill:rgba(135,175,115,.2)}
+.dl.lt:hover{background:var(--mist)}
+button.stat:hover{transform:translateY(-2px)}
+button.stat:hover:active{transform:scale(.97)}
+tbody tr:hover th{background:var(--straw)}
+.opt[aria-pressed="true"]:hover{background:var(--forest)}
+.tap:hover{filter:brightness(1.08)}
+.tube.tap:hover .g{border-color:var(--white)}
+.ma.tap:hover .m{text-decoration:underline}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto!important}button:active,[role=button]:active,.chips a:active{transform:none!important}.bar i{clip-path:none!important}}
 </style>
 </head>
 <body>
@@ -644,22 +675,22 @@ const ratioTxt=d=>{const r=d.t/AVG;if(r>=1.95)return'פי '+r.toFixed(1)+' מה�
     if(last&&n>=0&&n<=10){two=true;
       const map=new Map(DAILY),win=[];for(let k=6;k>=0;k--){const t=new Date(lt.getFullYear(),lt.getMonth(),lt.getDate()-k);const key=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;win.push({t,v:map.get(key)||0})}
       const mx=Math.max(...win.map(w=>w.v)),sum=Math.round(win.reduce((s,w)=>s+w.v,0)*10)/10,wet=win.filter(w=>w.v>0).length;
-      h+=`<article class="nowc rc"><h2>${n<=1?'הגשם של '+rel(n):'הגשם האחרון'}</h2><div><span class="num big">${f1(last[1])}</span><span class="u">${mm}</span></div>`+
-        `<p class="when">${n<=1?full(lt):full(lt)+', '+rel(n)}</p>`+
+      h+=`<article class="nowc rc tap" role="button" tabindex="0" data-go="${cur.y}" aria-label="הגשם האחרון, לעונה מקרוב"><h2>${n<=1?'הגשם של '+rel(n):'הגשם האחרון'}</h2><div><span class="num big">${f1(last[1])}</span><span class="u">${mm}</span></div>`+
+        `<p class="when">${n<=1||n>7?full(lt):full(lt)+', '+rel(n)}</p>`+
         `<div class="dbars" role="img" aria-label="הגשם היומי בשבעת הימים האחרונים שנמדדו">${win.map((w,j)=>`<div class="dbar ${w.v?'':'none'} ${j===6?'last':''}"><span class="v">${w.v?f1(w.v):''}</span><div class="b"><i style="height:${w.v?Math.max(4,w.v/mx*100):0}%"></i></div><span class="d">${'אבגדהוש'[w.t.getDay()]}׳<small>${w.t.getDate()}/${w.t.getMonth()+1}</small></span></div>`).join('')}</div>`+
         (wet>1?`<p>בשבוע שהסתיים באותו יום ירדו ${N(sum)} ${mm}, ב־${wet} ימי גשם.</p>`:'')+`</article>`}
     const k=NOW.getMonth()>=9?NOW.getMonth()-9:Math.min(8,NOW.getMonth()+3),exp=MAVG.slice(0,k+1).reduce((a,b)=>a+b,0),pct=Math.round(cur.t/AVG*100);
     h+=`<article class="nowc sc"><h2>${live?'העונה עד כה':'העונה האחרונה'} · ${cur.lab}</h2><div><span class="num big">${f1(cur.t)}</span><span class="u">${mm}</span></div>`+
-      `<div class="prog" role="img" aria-label="${pct}% מעונה ממוצעת"><b style="width:${Math.min(100,cur.t/AVG*100).toFixed(1)}%"></b>${live?`<u style="right:${Math.min(100,exp/AVG*100).toFixed(1)}%"><span>רגיל עד סוף ${MONTHS[k]}</span></u>`:''}</div>`+
+      `<div class="prog tap" role="button" tabindex="0" data-q='{"type":"rank","pick":${cur.y},"part":1}' aria-label="${pct}% מעונה ממוצעת, להשוואה מול כל העונות"><b style="width:${Math.min(100,cur.t/AVG*100).toFixed(1)}%"></b>${live?`<u style="right:${Math.min(100,exp/AVG*100).toFixed(1)}%"><span>רגיל עד סוף ${MONTHS[k]}</span></u>`:''}</div>`+
       `<p>${pct}% מעונה ממוצעת (${AVG.toFixed(0)} ${mm}).${live?` בממוצע יורדים עד סוף ${MONTHS[k]} ${exp.toFixed(0)} ${mm}.`:''}</p>`+
-      (last&&!two&&n>10?`<p>הגשם האחרון נמדד ב${full(lt)}, ${rel(n)}: ${f1(last[1])} ${mm}.</p>`:'')+
+      (last&&!two&&n>10?`<p>הגשם האחרון נמדד ב${full(lt)}${lt.getFullYear()!==today.getFullYear()?' '+lt.getFullYear():''}: ${f1(last[1])} ${mm}.</p>`:'')+
       `<button class="go" data-go="${cur.y}">לעונה מקרוב</button></article>`;
     $('#now').innerHTML=h;$('#now').classList.toggle('two',two);
   })();
   const wet=RANK[0],dry=RANK[RANK.length-1];
   $('#stats').innerHTML=
-   `<div class="stat"><span class="num">${D.length}</span><span class="u">עונות</span><p>מ־${D[0].lab} ועד ${D[D.length-1].lab}</p></div>`+
-   `<div class="stat light"><span class="num">${AVG.toFixed(0)}</span><span class="u">${mm}</span><p>ממוצע לעונה מלאה</p></div>`+
+   `<button class="stat" data-jump="#tavla" aria-label="${D.length} עונות, לטבלה המלאה"><span class="num">${D.length}</span><span class="u">עונות</span><p>מ־${D[0].lab} ועד ${D[D.length-1].lab}</p></button>`+
+   `<button class="stat light" data-q='{"type":"hist"}' aria-label="ממוצע ${AVG.toFixed(0)} מילימטר, להתפלגות העונות"><span class="num">${AVG.toFixed(0)}</span><span class="u">${mm}</span><p>ממוצע לעונה מלאה</p></button>`+
    `<button class="stat light" data-go="${wet.y}"><span class="num">${f1(wet.t)}</span><span class="u">${mm}</span><p>העונה הגשומה ביותר, ${wet.lab}</p></button>`+
    `<button class="stat" data-go="${dry.y}"><span class="num">${f1(dry.t)}</span><span class="u">${mm}</span><p>העונה השחונה ביותר, ${dry.lab}</p></button>`;
   /* rain */
@@ -681,7 +712,7 @@ const YMAX=800;let SEL=null;
   const p=$('#plot');let h='';
   [200,400,600].forEach(v=>h+=`<div class="grid" style="top:${v/YMAX*100}%"><span>${v}</span></div>`);
   h+='<div class="bars" id="bars">'+D.map(d=>`<button class="bar ${cls(d)}" data-y="${d.y}" style="--h:${(d.t/YMAX*100).toFixed(2)}%" aria-label="עונת ${d.lab}, ${f1(d.t)} מילימטר${d.part?', עונה חלקית':''}"><i style="transition-delay:${d.i*9}ms"></i></button>`).join('')+'</div>';
-  h+=`<div class="avg" style="top:${AVG/YMAX*100}%"><span title="הממוצע הרב־שנתי">${AVG.toFixed(0)}</span></div>`;
+  h+=`<div class="avg" style="top:${AVG/YMAX*100}%"><span class="tap" role="button" tabindex="0" data-q='{"type":"hist"}' style="pointer-events:auto" title="הממוצע הרב־שנתי. הקשה מציגה את התפלגות העונות">${AVG.toFixed(0)}</span></div>`;
   const w=RANK[0];h+=`<div class="peak" style="right:${(w.i+.5)/D.length*100}%;top:${w.t/YMAX*100}%">${f1(w.t)}</div>`;
   p.innerHTML=h;
   $('#axis').innerHTML=D.filter(d=>d.y%10===0).map(d=>`<span style="right:${(d.i+.5)/D.length*100}%">${d.y}</span>`).join('');
@@ -693,11 +724,11 @@ const YMAX=800;let SEL=null;
   const setHov=d=>{if(hov===d)return;bars.querySelectorAll('.hov').forEach(b=>b.classList.remove('hov'));hov=d;if(d){bars.children[d.i].classList.add('hov')}readout(d||SEL)};
   p.addEventListener('pointermove',ev=>setHov(at(ev)));
   p.addEventListener('pointerleave',()=>setHov(null));
-  p.addEventListener('click',ev=>{select(at(ev).y);setHov(null)});
+  p.addEventListener('click',ev=>{if(ev.target.closest('[data-q]'))return;select(at(ev).y);setHov(null)});
   bars.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){const b=ev.target.closest('.bar');if(b){ev.preventDefault();select(+b.dataset.y,{scroll:true})}}});
 })();
 function readout(d){
-  $('#readout').innerHTML=`<span class="ry">${d.lab} · ${d.h}</span><span>${N(d.t,'big')} ${mm}</span><span class="cmp">${d.part?'עונה חלקית':ratioTxt(d)+(d.nah?' · נמדד בנאחביר':'')}</span>`;
+  $('#readout').innerHTML=`<span class="ry tap linkish" role="button" tabindex="0" data-go="${d.y}">${d.lab} · ${d.h}</span><span>${N(d.t,'big')} ${mm}</span><span class="cmp">${d.part?'עונה חלקית':ratioTxt(d)+(d.nah?' · נמדד בנאחביר':'')}</span>`;
 }
 
 /* ---------- season detail ---------- */
@@ -727,7 +758,7 @@ function bikeTxt(d){const cm=f1(Math.round(d.t)/10);
 function renderDetail(d){
   let tags='';
   if(d.part)tags+=`<span class="tag note">עונה חלקית</span>`;
-  else{tags+=`<span class="tag ${d.t<AVG*.85?'dry':''}">${ratioTxt(d)}</span><span class="tag">מקום ${d.rank} מתוך ${FULL.length} בגשם</span>`;
+  else{tags+=`<span class="tag tap ${d.t<AVG*.85?'dry':''}" role="button" tabindex="0" data-q='{"type":"bars","pick":${d.y}}'>${ratioTxt(d)}</span><span class="tag tap" role="button" tabindex="0" data-q='{"type":"rank","pick":${d.y}}'>מקום ${d.rank} מתוך ${FULL.length} בגשם</span>`;
     if(d.rank===1)tags+=`<span class="tag">שיא כל הזמנים</span>`;if(d.rank===FULL.length)tags+=`<span class="tag dry">השחונה ביותר</span>`}
   if(d.nah)tags+=`<span class="tag note">נמדד בנאחביר</span>`;
   let txt='';
@@ -741,8 +772,8 @@ function renderDetail(d){
   if(!d.m)h+=`<div class="nomon">אין פירוט חודשי לעונה הזאת. המדידה החודשית בטבלה מתחילה בעונת 1949/50.</div>`;
   else{const top=Math.max(...d.m.map(v=>v||0));const SC=Math.max(top,120)*1.04;const hasRec=d.m.some((v,k)=>MREC[k].d===d);
     h+='<div class="tubes">'+d.m.map((v,k)=>{const rec=MREC[k].d===d;
-      return `<div class="tube ${v==null?'na':''} ${v&&v===top?'top':''} ${rec?'rec':''}" title="${MONTHS[k]} ${calY(d,k)}: ${v==null?'אין רישום':f1(v)+' '+mm}${rec?' (שיא החודש)':''}"><span class="v">${v==null?'':f1(v)}</span><div class="g"><b style="height:${v?Math.max(1.5,v/SC*100):0}%"></b>${v==null?'':`<u style="bottom:${MAVG[k]/SC*100}%"></u>`}</div><span class="m">${MSHORT[k]}<small>${calY(d,k)}</small></span></div>`}).join('')+'</div>';
-    h+=`<div class="dnote"><span><i></i>הממוצע הרב־שנתי של אותו חודש</span>${hasRec?'<span>★ שיא החודש בכל השנים</span>':''}<span>החודש הגשום בעונה מודגש בבהיר</span>${d.m.some(v=>v==null)?'<span>מבחנה מקווקוות: אין רישום</span>':''}</div>`}
+      return `<div class="tube tap ${v==null?'na':''} ${v&&v===top?'top':''} ${rec?'rec':''}" role="button" tabindex="0" data-q='{"mon":${k},"type":"bars","pick":${d.y}}' aria-label="${MONTHS[k]} ${calY(d,k)}: ${v==null?'אין רישום':f1(v)+' מילימטר'}. הקשה מציגה את ${MONTHS[k]} בכל השנים" title="${MONTHS[k]} ${calY(d,k)}: ${v==null?'אין רישום':f1(v)+' '+mm}${rec?' (שיא החודש)':''}"><span class="v">${v==null?'':f1(v)}</span><div class="g"><b style="height:${v?Math.max(1.5,v/SC*100):0}%"></b>${v==null?'':`<u style="bottom:${MAVG[k]/SC*100}%"></u>`}</div><span class="m">${MSHORT[k]}<small>${calY(d,k)}</small></span></div>`}).join('')+'</div>';
+    h+=`<div class="dnote"><span>הקשה על חודש מציגה אותו בכל השנים</span><span><i></i>הממוצע הרב־שנתי של אותו חודש</span>${hasRec?'<span>★ שיא החודש בכל השנים</span>':''}<span>החודש הגשום בעונה מודגש בבהיר</span>${d.m.some(v=>v==null)?'<span>מבחנה מקווקוות: אין רישום</span>':''}</div>`}
   $('#dmon').innerHTML=h;
 }
 function select(y,o={}){
@@ -754,7 +785,11 @@ function select(y,o={}){
   if(!o.silent)try{history.replaceState(null,'','#'+y)}catch(e){}
   if(o.scroll)$('#ona').scrollIntoView({behavior:'smooth'});
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){select(+b.dataset.go,{scroll:true})}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-q],[data-jump]');if(!b)return;
+  if(b.dataset.q){if(e.target.closest('[data-go]')&&e.target.closest('[data-go]')!==b&&b.contains(e.target.closest('[data-go]')))return select(+e.target.closest('[data-go]').dataset.go,{scroll:true});window.askRain(JSON.parse(b.dataset.q))}
+  else if(b.dataset.jump)$(b.dataset.jump).scrollIntoView({behavior:'smooth'});
+  else select(+b.dataset.go,{scroll:true})});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role=button][data-go],[role=button][data-q]')){e.preventDefault();e.target.click()}});
 
 function fold(box,btn,n,more,less){const B=$(box),b=$(btn);if(n<=0){b.parentNode.hidden=true;return}
   const set=o=>{B.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?less:more(n)};set(false);
@@ -765,7 +800,7 @@ function fold(box,btn,n,more,less){const B=$(box),b=$(btn);if(n<=0){b.parentNode
   const groups=new Map();D.forEach(d=>{const k=Math.floor(d.y/10)*10;(groups.get(k)||groups.set(k,[]).get(k)).push(d)});
   let h='';const keys=[...groups.keys()],lastTwo=keys[Math.max(0,keys.length-2)];
   for(const [k,arr] of groups){const full=arr.filter(d=>!d.part);const a=full.reduce((s,d)=>s+d.t,0)/full.length;
-    h+=`<div class="dec ${k<lastTwo?'more':''}"><h3><span class="num">${arr[0].y}–${String(arr[arr.length-1].y+1).slice(2)}</span><small>ממוצע ${a.toFixed(0)} ${mm}</small></h3><div class="mh"><span></span>${M1.map((m,j)=>`<span title="${MONTHS[j]}">${m}</span>`).join('')}<span>סה״כ</span></div>`;
+    h+=`<div class="dec ${k<lastTwo?'more':''}"><h3><span class="num">${arr[0].y}–${String(arr[arr.length-1].y+1).slice(2)}</span><small class="tap" role="button" tabindex="0" data-q='{"type":"bars","a":${arr[0].i},"b":${arr[arr.length-1].i}}' aria-label="ממוצע העשור ${a.toFixed(0)} מילימטר, לתרשים העשור">ממוצע ${a.toFixed(0)} ${mm}</small></h3><div class="mh"><span></span>${M1.map((m,j)=>`<span title="${MONTHS[j]}">${m}</span>`).join('')}<span>סה״כ</span></div>`;
     h+=arr.map(d=>`<button class="yr" data-y="${d.y}" data-go="${d.y}" aria-label="עונת ${d.lab}, ${f1(d.t)} מילימטר"><span class="y">${String(d.y).slice(2)}/${String(d.y+1).slice(2)}</span>`+
       (d.m?d.m.map((v,j)=>`<span class="c" title="${MONTHS[j]} ${calY(d,j)}: ${v==null?'אין רישום':f1(v)+' '+mm}">${v==null?'':v===0?'<i class="z"></i>':`<i class="${MREC[j].d===d?'r':''}" style="--s:${Math.max(.16,Math.sqrt(v/MMAX)).toFixed(3)}"></i>`}</span>`).join('')+`<span class="t">${f1(d.t)}</span>`
           :`<span class="only">סך עונתי בלבד: ${f1(d.t)} ${mm}</span>`)+`</button>`).join('');
@@ -780,13 +815,13 @@ function fold(box,btn,n,more,less){const B=$(box),b=$(btn);if(n<=0){b.parentNode
 (function(){
   const go=(d,t)=>`<button class="go" data-go="${d.y}">${t||('לעונת '+d.lab)}</button>`;
   const spark=(d,hl,lab=true)=>`<div class="spark">${d.m.map((v,k)=>v===0&&hl.includes(k)?`<i class="z"></i>`:`<i class="${hl.includes(k)?'h':''}" style="height:${(v||0)/MMAX*100}%"></i>`).join('')}</div>`+(lab?`<div class="sparkl">${M1.map(m=>`<span>${m}</span>`).join('')}</div>`:'');
-  const hb=rows=>{const mx=Math.max(...rows.map(r=>r[1]));return `<div class="hb">${rows.map(([l,v,a])=>`<span>${l}</span><div class="${a?'a':''}" style="width:${v/mx*100}%"></div><span class="num">${f1(Math.round(v*10)/10)}</span>`).join('')}</div>`};
+  const hb=rows=>{const mx=Math.max(...rows.map(r=>r[1]));return `<div class="hb">${rows.map(([l,v,a,y])=>`<div class="tap" role="button" tabindex="0" ${y!=null?`data-go="${y}"`:`data-q='{"type":"hist"}'`}><span>${l}</span><div class="${a?'a':''}" style="width:${v/mx*100}%"></div><span class="num">${f1(Math.round(v*10)/10)}</span></div>`).join('')}</div>`};
   const drop=(v,mx,px,fill)=>{const s=Math.max(8,Math.sqrt(v/mx)*px);return `<svg width="${s}" height="${s*1.25}" viewBox="0 0 40 50"><path d="M20 2C13 14 4 22 4 31a16 16 0 0 0 32 0C36 22 27 14 20 2z" fill="${fill}"/></svg>`};
   const cards=[];
   // 1 wettest season
   const w=RANK[0],w2=RANK[1];
   cards.push({c:'',t:'העונה הגשומה ביותר',fig:w.t,p:`בעונת ${w.lab} (${w.h}) ירדו ${ratioTxt(w)}. שלושה חודשים ברצף, דצמבר עד פברואר, עברו כל אחד את 170 ${mm}. במקום השני: ${w2.lab} עם ${f1(w2.t)} ${mm}.`,
-    v:hb([[w.lab,w.t],[w2.lab,w2.t],['ממוצע',AVG,1]]),go:go(w)});
+    v:hb([[w.lab,w.t,0,w.y],[w2.lab,w2.t,0,w2.y],['ממוצע',AVG,1]]),go:go(w)});
   // 2 wettest month
   const wm=MREC.reduce((a,b)=>b.v>a.v?b:a);
   cards.push({c:'',t:'החודש הגשום ביותר',fig:wm.v,p:`${MONTHS[wm.k]} ${calY(wm.d,wm.k)}. בחודש אחד ירדו ${Math.round(wm.v/AVG*100)}% מגשמי עונה ממוצעת שלמה, פי ${(wm.v/MAVG[wm.k]).toFixed(1)} מ${MONTHS[wm.k]} רגיל.`,
@@ -798,7 +833,7 @@ function fold(box,btn,n,more,less){const B=$(box),b=$(btn);if(n<=0){b.parentNode
   // 4 driest seasons
   const dr=RANK.slice(-3).reverse();
   cards.push({c:'strawc',t:'העונות השחונות',fig:dr[0].t,p:`שלוש עונות בלבד ירדו מתחת ל־100 ${mm}: ${dr.map(d=>d.lab+(d.nah?' (בנאחביר)':'')).join(', ')}. פחות משליש מהממוצע.`,
-    v:hb([...dr.map(d=>[d.lab,d.t]),['ממוצע',AVG,1]]),go:`<div class="gos">${dr.map(d=>go(d,d.lab)).join('')}</div>`});
+    v:hb([...dr.map(d=>[d.lab,d.t,0,d.y]),['ממוצע',AVG,1]]),go:`<div class="gos">${dr.map(d=>go(d,d.lab)).join('')}</div>`});
   // 5 dry winter
   let dw=null;D.forEach(d=>{if(!d.m||d.part)return;let run=0;for(let k=1;k<=5;k++){if(d.m[k]===0){run++;if(!dw||run>dw.n)dw={n:run,d,e:k}}else run=0}});
   const dwm=[];for(let k=dw.e-dw.n+1;k<=dw.e;k++)dwm.push(k);
@@ -834,9 +869,9 @@ function fold(box,btn,n,more,less){const B=$(box),b=$(btn);if(n<=0){b.parentNode
 /* ---------- months ---------- */
 (function(){
   const mx=Math.max(...MAVG);const top3=MAVG.slice(2,5).reduce((a,b)=>a+b,0)/MSUM;
-  $('#mlead').innerHTML=`הטיפה מציגה כמה גשם יורד בממוצע בכל חודש. דצמבר, ינואר ופברואר מביאים יחד ${Math.round(top3*100)}% מגשמי העונה. ינואר הוא החודש הגשום ביותר.`;
+  $('#mlead').innerHTML=`הטיפה מציגה כמה גשם יורד בממוצע בכל חודש. דצמבר, ינואר ופברואר מביאים יחד ${Math.round(top3*100)}% מגשמי העונה. ינואר הוא החודש הגשום ביותר. הקשה על חודש מציגה אותו לאורך כל השנים.`;
   $('#mavg').innerHTML=MAVG.map((v,k)=>{const s=Math.max(10,Math.sqrt(v/mx)*100);
-    return `<div class="ma"><div class="d"><svg style="width:${s}%" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C13 14 4 22 4 31a16 16 0 0 0 32 0C36 22 27 14 20 2z" fill="${k>=2&&k<=4?'#e1e5c3':'#87af73'}"/></svg></div><span class="num v">${v.toFixed(1)}</span><span class="p">${(v/MSUM*100).toFixed(v/MSUM<.01?1:0)}%</span><span class="m">${MSHORT[k]}</span></div>`}).join('');
+    return `<div class="ma tap" role="button" tabindex="0" data-q='{"mon":${k},"type":"bars"}' aria-label="${MONTHS[k]}: ממוצע ${v.toFixed(1)} מילימטר. הקשה מציגה את ${MONTHS[k]} בכל השנים"><div class="d"><svg style="width:${s}%" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C13 14 4 22 4 31a16 16 0 0 0 32 0C36 22 27 14 20 2z" fill="${k>=2&&k<=4?'#e1e5c3':'#87af73'}"/></svg></div><span class="num v">${v.toFixed(1)}</span><span class="p">${(v/MSUM*100).toFixed(v/MSUM<.01?1:0)}%</span><span class="m">${MSHORT[k]}</span></div>`}).join('');
   $('#mrl').innerHTML=MREC.map(r=>`<button data-go="${r.d.y}"><b>${MONTHS[r.k]} ${calY(r.d,r.k)}</b><span><span class="num">${f1(r.v)}</span> <small>${mm}</small></span></button>`).join('');
 })();
 
@@ -884,7 +919,7 @@ const csv=rows=>'﻿'+rows.map(r=>r.map(v=>v==null?'':/[",\n]/.test(String(v))?'
   const OVER=[['avg','קו הממוצע'],['ma','ממוצע נע של 5 עונות']];
   const SPANS=[[0,'מההתחלה'],[30,'30 האחרונות'],[10,'10 האחרונות']];
   const COL=[['#d9b23c','פחות מ־60% מהממוצע'],['#87af73','מתחת לממוצע'],['#46763d','מעל הממוצע'],['#042907','מעל 150% מהממוצע']];
-  const def=()=>({mon:MONTHS.map(()=>true),a:0,b:D.length-1,type:'bars',avg:true,ma:false,only:''});
+  const def=()=>({mon:MONTHS.map(()=>true),a:0,b:D.length-1,type:'bars',avg:true,ma:false,only:'',showPart:false});
   let S=def(),W=0,rows=[],bins=[],avg=0;
   const allM=()=>S.mon.every(Boolean);
   const opt=(k,l,on,dis)=>`<button class="opt" data-k="${k}" aria-pressed="${on}" ${dis?'disabled style="opacity:.4;cursor:default"':''}>${l}</button>`;
@@ -910,7 +945,7 @@ const csv=rows=>'﻿'+rows.map(r=>r.map(v=>v==null?'':/[",\n]/.test(String(v))?'
     const all=D.slice(S.a,S.b+1).map(d=>({d,v:value(d)})).filter(r=>r.v!=null);
     const base=all.filter(r=>!r.d.part);
     avg=base.length?base.reduce((s,r)=>s+r.v,0)/base.length:0;
-    const keepPart=S.type==='bars'||S.type==='line';
+    const keepPart=S.type==='bars'||S.type==='line'||(S.type==='rank'&&S.showPart);
     rows=all.filter(r=>r.d.part?keepPart&&!S.only:(!S.only||(S.only==='wet'?r.v>=avg:r.v<avg)));
     const full=rows.filter(r=>!r.d.part),nPart=rows.length-full.length;
     $('#qtitle').textContent=`${monTxt()}, ${D[S.a].lab} עד ${D[S.b].lab}`+(S.only?(S.only==='wet'?', רק מעל הממוצע':', רק מתחת לממוצע'):'');
@@ -977,6 +1012,9 @@ const csv=rows=>'﻿'+rows.map(r=>r.map(v=>v==null?'':/[",\n]/.test(String(v))?'
     $('#qread').innerHTML=`<span class="ry">${r.d.lab} · ${r.d.h}</span><span>${N(r.v)} ${mm}</span><span class="cmp">${r.d.part?'עונה חלקית':avg?Math.round(r.v/avg*100)+'% מהממוצע':''}</span><button class="go" data-go="${r.d.y}">לעונה מקרוב</button>`;
   }
   const upd=()=>{controls();draw()};
+  window.askRain=o=>{S=def();if(o.mon!=null)S.mon=S.mon.map((_,j)=>j===o.mon);if(o.a!=null)S.a=o.a;if(o.b!=null)S.b=o.b;if(o.type)S.type=o.type;S.showPart=!!o.part;upd();
+    if(o.pick!=null){const j=rows.findIndex(r=>r.d.y===o.pick);if(j>=0)read(j)}
+    $('#hazmana').scrollIntoView({behavior:'smooth'})};
   const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled){f(b.dataset.k);upd()}});
   on('#qmon',k=>{if(k==='all')S.mon=S.mon.map(()=>true);else{if(allM())S.mon=S.mon.map((_,j)=>j===+k);else S.mon[+k]=!S.mon[+k];if(!S.mon.some(Boolean))S.mon=S.mon.map(()=>true)}});
   on('#qspan',k=>{S.b=D.length-1;S.a=+k?Math.max(0,D.length-k):0});
