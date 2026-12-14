@@ -151,7 +151,7 @@ h1{font-family:var(--disp);font-weight:700;font-size:min(calc((100vw - 36px)*.22
 .creamy{background:var(--cream)}
 
 /* ---------- all seasons chart ---------- */
-.readout{margin-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;min-height:54px}
+.readout{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;min-height:54px}
 .readout .big{font-size:40px;line-height:1}
 .readout .ry{font-family:var(--disp);font-weight:700;font-size:22px}
 .readout .cmp{font-weight:700;color:var(--green)}
@@ -358,7 +358,7 @@ td.na{color:#5f6f55;font-family:var(--text);font-weight:400}
 .qread .num{font-size:30px;line-height:1}
 .qread .ry{font-family:var(--disp);font-size:22px}
 .qread .cmp{color:var(--green)}
-.qread .go,.dl{background:var(--ink);color:var(--cream);border:0;border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px;min-height:40px}
+.qread .go,.readout .go,.dl{background:var(--ink);color:var(--cream);border:0;border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px;min-height:40px}
 .qchart{margin-top:6px;background:var(--white);border:3px solid var(--ink);border-radius:var(--r);overflow:hidden}
 .qchart svg{display:block;width:100%;height:auto;touch-action:pan-y}
 .qchart text{font-family:var(--disp);font-weight:500;font-size:13px;fill:var(--green)}
@@ -402,9 +402,9 @@ footer img{width:100%;height:auto;border-radius:18px;display:block}
 .recs.open .rec.more:nth-child(n+7),.plots.open .dec.more:nth-child(n+4){transition-delay:120ms}
 /* data that leads somewhere */
 .tap{cursor:pointer}
-.tag.tap::after,.linkish::after{content:"";display:inline-block;width:.42em;height:.66em;margin-inline-start:.4em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M6 1.5L1.8 6 6 10.5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M6 1.5L1.8 6 6 10.5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.tag.tap::after,.linkish::after,button.stat p::after{content:"";display:inline-block;width:.42em;height:.66em;margin-inline-start:.4em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M6 1.5L1.8 6 6 10.5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M6 1.5L1.8 6 6 10.5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .dec h3 .tap{text-decoration:underline;text-underline-offset:3px}
-.hb .tap{display:contents}
+.hb>div{display:contents}
 @media(hover:hover) and (pointer:fine){
 .results button:hover{background:var(--cream)}
 .nowc.sc .go:hover{background:var(--white)}
@@ -415,7 +415,7 @@ footer img{width:100%;height:auto;border-radius:18px;display:block}
 thead th button:hover{color:var(--white)}
 .fold button:hover{background:var(--forest)}
 .opt:hover{background:var(--mist)}
-.qread .go:hover,.dl:hover{background:var(--forest)}
+.qread .go:hover,.readout .go:hover,.dl:hover{background:var(--forest)}
 .qchart .hit:hover{fill:rgba(135,175,115,.2)}
 .dl.lt:hover{background:var(--mist)}
 button.stat:hover{transform:translateY(-2px)}
@@ -518,7 +518,7 @@ tbody tr:hover th{background:var(--straw)}
       <div class="axis" id="axis"></div>
     </div>
     <div class="legend" id="legend"></div>
-    <p class="hint">געו בעמוד או גררו לאורך התרשים. הקשה בוחרת עונה ופותחת אותה למטה.</p>
+    <p class="hint">געו בעמוד או גררו לאורך התרשים כדי לבחור עונה.</p>
   </div>
 </section>
 
@@ -679,13 +679,13 @@ const ratioTxt=d=>{const r=d.t/AVG;if(r>=1.95)return'פי '+r.toFixed(1)+' מה�
     if(last&&n>=0&&n<=10){two=true;
       const map=new Map(DAILY),win=[];for(let k=6;k>=0;k--){const t=new Date(lt.getFullYear(),lt.getMonth(),lt.getDate()-k);const key=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;win.push({t,v:map.get(key)||0})}
       const mx=Math.max(...win.map(w=>w.v)),sum=Math.round(win.reduce((s,w)=>s+w.v,0)*10)/10,wet=win.filter(w=>w.v>0).length;
-      h+=`<article class="nowc rc tap" role="button" tabindex="0" data-go="${cur.y}" aria-label="הגשם האחרון, לעונה מקרוב"><h2>${n<=1?'הגשם של '+rel(n):'הגשם האחרון'}</h2><div><span class="num big">${f1(last[1])}</span><span class="u">${mm}</span></div>`+
+      h+=`<article class="nowc rc"><h2>${n<=1?'הגשם של '+rel(n):'הגשם האחרון'}</h2><div><span class="num big">${f1(last[1])}</span><span class="u">${mm}</span></div>`+
         `<p class="when">${n<=1||n>7?full(lt):full(lt)+', '+rel(n)}</p>`+
         `<div class="dbars" role="img" aria-label="הגשם היומי בשבעת הימים האחרונים שנמדדו">${win.map((w,j)=>`<div class="dbar ${w.v?'':'none'} ${j===6?'last':''}"><span class="v">${w.v?f1(w.v):''}</span><div class="b"><i style="height:${w.v?Math.max(4,w.v/mx*100):0}%"></i></div><span class="d">${'אבגדהוש'[w.t.getDay()]}׳<small>${w.t.getDate()}/${w.t.getMonth()+1}</small></span></div>`).join('')}</div>`+
         (wet>1?`<p>בשבוע שהסתיים באותו יום ירדו ${N(sum)} ${mm}, ב־${wet} ימי גשם.</p>`:'')+`</article>`}
     const k=NOW.getMonth()>=9?NOW.getMonth()-9:Math.min(8,NOW.getMonth()+3),exp=MAVG.slice(0,k+1).reduce((a,b)=>a+b,0),pct=Math.round(cur.t/AVG*100);
     h+=`<article class="nowc sc"><h2>${live?'העונה עד כה':'העונה האחרונה'} · ${cur.lab}</h2><div><span class="num big">${f1(cur.t)}</span><span class="u">${mm}</span></div>`+
-      `<div class="prog tap" role="button" tabindex="0" data-q='{"type":"rank","pick":${cur.y},"part":1}' aria-label="${pct}% מעונה ממוצעת, להשוואה מול כל העונות"><b style="width:${Math.min(100,cur.t/AVG*100).toFixed(1)}%"></b>${live?`<u style="right:${Math.min(100,exp/AVG*100).toFixed(1)}%"><span>רגיל עד סוף ${MONTHS[k]}</span></u>`:''}</div>`+
+      `<div class="prog" role="img" aria-label="${pct}% מעונה ממוצעת"><b style="width:${Math.min(100,cur.t/AVG*100).toFixed(1)}%"></b>${live?`<u style="right:${Math.min(100,exp/AVG*100).toFixed(1)}%"><span>רגיל עד סוף ${MONTHS[k]}</span></u>`:''}</div>`+
       `<p>${pct}% מעונה ממוצעת (${AVG.toFixed(0)} ${mm}).${live?` בממוצע יורדים עד סוף ${MONTHS[k]} ${exp.toFixed(0)} ${mm}.`:''}</p>`+
       (last&&!two&&n>10?`<p>הגשם האחרון נמדד ב${full(lt)}${lt.getFullYear()!==today.getFullYear()?' '+lt.getFullYear():''}: ${f1(last[1])} ${mm}.</p>`:'')+
       `<button class="go" data-go="${cur.y}">לעונה מקרוב</button></article>`;
@@ -693,8 +693,8 @@ const ratioTxt=d=>{const r=d.t/AVG;if(r>=1.95)return'פי '+r.toFixed(1)+' מה�
   })();
   const wet=RANK[0],dry=RANK[RANK.length-1];
   $('#stats').innerHTML=
-   `<button class="stat" data-jump="#tavla" aria-label="${D.length} עונות, לטבלה המלאה"><span class="num">${D.length}</span><span class="u">עונות</span><p>מ־${D[0].lab} ועד ${D[D.length-1].lab}</p></button>`+
-   `<button class="stat light" data-q='{"type":"hist"}' aria-label="ממוצע ${AVG.toFixed(0)} מילימטר, להתפלגות העונות"><span class="num">${AVG.toFixed(0)}</span><span class="u">${mm}</span><p>ממוצע לעונה מלאה</p></button>`+
+   `<div class="stat"><span class="num">${D.length}</span><span class="u">עונות</span><p>מ־${D[0].lab} ועד ${D[D.length-1].lab}</p></div>`+
+   `<div class="stat light"><span class="num">${AVG.toFixed(0)}</span><span class="u">${mm}</span><p>ממוצע לעונה מלאה</p></div>`+
    `<button class="stat light" data-go="${wet.y}"><span class="num">${f1(wet.t)}</span><span class="u">${mm}</span><p>העונה הגשומה ביותר, ${wet.lab}</p></button>`+
    `<button class="stat" data-go="${dry.y}"><span class="num">${f1(dry.t)}</span><span class="u">${mm}</span><p>העונה השחונה ביותר, ${dry.lab}</p></button>`;
   /* rain */
@@ -716,7 +716,7 @@ const YMAX=800;let SEL=null;
   const p=$('#plot');let h='';
   [200,400,600].forEach(v=>h+=`<div class="grid" style="top:${v/YMAX*100}%"><span>${v}</span></div>`);
   h+='<div class="bars" id="bars">'+D.map(d=>`<button class="bar ${cls(d)}" data-y="${d.y}" style="--h:${(d.t/YMAX*100).toFixed(2)}%" aria-label="עונת ${d.lab}, ${f1(d.t)} מילימטר${d.part?', עונה חלקית':''}"><i style="transition-delay:${d.i*9}ms"></i></button>`).join('')+'</div>';
-  h+=`<div class="avg" style="top:${AVG/YMAX*100}%"><span class="tap" role="button" tabindex="0" data-q='{"type":"hist"}' style="pointer-events:auto" title="הממוצע הרב־שנתי. הקשה מציגה את התפלגות העונות">${AVG.toFixed(0)}</span></div>`;
+  h+=`<div class="avg" style="top:${AVG/YMAX*100}%"><span title="הממוצע הרב־שנתי">${AVG.toFixed(0)}</span></div>`;
   const w=RANK[0];h+=`<div class="peak" style="right:${(w.i+.5)/D.length*100}%;top:${w.t/YMAX*100}%">${f1(w.t)}</div>`;
   p.innerHTML=h;
   $('#axis').innerHTML=D.filter(d=>d.y%10===0).map(d=>`<span style="right:${(d.i+.5)/D.length*100}%">${d.y}</span>`).join('');
@@ -732,7 +732,7 @@ const YMAX=800;let SEL=null;
   bars.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){const b=ev.target.closest('.bar');if(b){ev.preventDefault();select(+b.dataset.y,{scroll:true})}}});
 })();
 function readout(d){
-  $('#readout').innerHTML=`<span class="ry tap linkish" role="button" tabindex="0" data-go="${d.y}">${d.lab} · ${d.h}</span><span>${N(d.t,'big')} ${mm}</span><span class="cmp">${d.part?'עונה חלקית':ratioTxt(d)+(d.nah?' · נמדד בנאחביר':'')}</span>`;
+  $('#readout').innerHTML=`<span class="ry">${d.lab} · ${d.h}</span><span>${N(d.t,'big')} ${mm}</span><span class="cmp">${d.part?'עונה חלקית':ratioTxt(d)+(d.nah?' · נמדד בנאחביר':'')}</span><button class="go" data-go="${d.y}">לעונה מקרוב</button>`;
 }
 
 /* ---------- season detail ---------- */
@@ -762,7 +762,7 @@ function bikeTxt(d){const cm=f1(Math.round(d.t)/10);
 function renderDetail(d){
   let tags='';
   if(d.part)tags+=`<span class="tag note">עונה חלקית</span>`;
-  else{tags+=`<span class="tag tap ${d.t<AVG*.85?'dry':''}" role="button" tabindex="0" data-q='{"type":"bars","pick":${d.y}}'>${ratioTxt(d)}</span><span class="tag tap" role="button" tabindex="0" data-q='{"type":"rank","pick":${d.y}}'>מקום ${d.rank} מתוך ${FULL.length} בגשם</span>`;
+  else{tags+=`<span class="tag ${d.t<AVG*.85?'dry':''}">${ratioTxt(d)}</span><span class="tag tap" role="button" tabindex="0" data-q='{"type":"rank","pick":${d.y}}'>מקום ${d.rank} מתוך ${FULL.length} בגשם</span>`;
     if(d.rank===1)tags+=`<span class="tag">שיא כל הזמנים</span>`;if(d.rank===FULL.length)tags+=`<span class="tag dry">השחונה ביותר</span>`}
   if(d.nah)tags+=`<span class="tag note">נמדד בנאחביר</span>`;
   let txt='';
@@ -804,7 +804,7 @@ function fold(box,btn,n,more,less){const B=$(box),b=$(btn);if(n<=0){b.parentNode
   const groups=new Map();D.forEach(d=>{const k=Math.floor(d.y/10)*10;(groups.get(k)||groups.set(k,[]).get(k)).push(d)});
   let h='';const keys=[...groups.keys()],lastTwo=keys[Math.max(0,keys.length-2)];
   for(const [k,arr] of groups){const full=arr.filter(d=>!d.part);const a=full.reduce((s,d)=>s+d.t,0)/full.length;
-    h+=`<div class="dec ${k<lastTwo?'more':''}"><h3><span class="num">${arr[0].y}–${String(arr[arr.length-1].y+1).slice(2)}</span><small class="tap" role="button" tabindex="0" data-q='{"type":"bars","a":${arr[0].i},"b":${arr[arr.length-1].i}}' aria-label="ממוצע העשור ${a.toFixed(0)} מילימטר, לתרשים העשור">ממוצע ${a.toFixed(0)} ${mm}</small></h3><div class="mh"><span></span>${M1.map((m,j)=>`<span title="${MONTHS[j]}">${m}</span>`).join('')}<span>סה״כ</span></div>`;
+    h+=`<div class="dec ${k<lastTwo?'more':''}"><h3><span class="num">${arr[0].y}–${String(arr[arr.length-1].y+1).slice(2)}</span><small>ממוצע ${a.toFixed(0)} ${mm}</small></h3><div class="mh"><span></span>${M1.map((m,j)=>`<span title="${MONTHS[j]}">${m}</span>`).join('')}<span>סה״כ</span></div>`;
     h+=arr.map(d=>`<button class="yr" data-y="${d.y}" data-go="${d.y}" aria-label="עונת ${d.lab}, ${f1(d.t)} מילימטר"><span class="y">${String(d.y).slice(2)}/${String(d.y+1).slice(2)}</span>`+
       (d.m?d.m.map((v,j)=>`<span class="c" title="${MONTHS[j]} ${calY(d,j)}: ${v==null?'אין רישום':f1(v)+' '+mm}">${v==null?'':v===0?'<i class="z"></i>':`<i class="${MREC[j].d===d?'r':''}" style="--s:${Math.max(.16,Math.sqrt(v/MMAX)).toFixed(3)}"></i>`}</span>`).join('')+`<span class="t">${f1(d.t)}</span>`
           :`<span class="only">סך עונתי בלבד: ${f1(d.t)} ${mm}</span>`)+`</button>`).join('');
@@ -819,7 +819,7 @@ function fold(box,btn,n,more,less){const B=$(box),b=$(btn);if(n<=0){b.parentNode
 (function(){
   const go=(d,t)=>`<button class="go" data-go="${d.y}">${t||('לעונת '+d.lab)}</button>`;
   const spark=(d,hl,lab=true)=>`<div class="spark">${d.m.map((v,k)=>v===0&&hl.includes(k)?`<i class="z"></i>`:`<i class="${hl.includes(k)?'h':''}" style="height:${(v||0)/MMAX*100}%"></i>`).join('')}</div>`+(lab?`<div class="sparkl">${M1.map(m=>`<span>${m}</span>`).join('')}</div>`:'');
-  const hb=rows=>{const mx=Math.max(...rows.map(r=>r[1]));return `<div class="hb">${rows.map(([l,v,a,y])=>`<div class="tap" role="button" tabindex="0" ${y!=null?`data-go="${y}"`:`data-q='{"type":"hist"}'`}><span>${l}</span><div class="${a?'a':''}" style="width:${v/mx*100}%"></div><span class="num">${f1(Math.round(v*10)/10)}</span></div>`).join('')}</div>`};
+  const hb=rows=>{const mx=Math.max(...rows.map(r=>r[1]));return `<div class="hb">${rows.map(([l,v,a,y])=>`<div><span>${l}</span><div class="${a?'a':''}" style="width:${v/mx*100}%"></div><span class="num">${f1(Math.round(v*10)/10)}</span></div>`).join('')}</div>`};
   const drop=(v,mx,px,fill)=>{const s=Math.max(8,Math.sqrt(v/mx)*px);return `<svg width="${s}" height="${s*1.25}" viewBox="0 0 40 50"><path d="M20 2C13 14 4 22 4 31a16 16 0 0 0 32 0C36 22 27 14 20 2z" fill="${fill}"/></svg>`};
   const cards=[];
   // 1 wettest season
