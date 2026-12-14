@@ -270,8 +270,21 @@ td.rc{font-weight:700;box-shadow:inset 0 0 0 2px var(--ink);border-radius:8px}
 td.na{color:#9aa58f}
 .tnote{font-size:15px;margin-top:12px;color:var(--forest);display:flex;flex-wrap:wrap;gap:4px 18px}
 
+/* ---------- fold: secondary content opens on demand ---------- */
+.fold{display:flex;justify-content:center;margin-top:18px}
+.fold button{background:var(--ink);color:var(--cream);border:0;border-radius:99px;padding:10px 22px;font-weight:700;font-size:16px;min-height:44px}
+.fold button:hover{background:var(--forest)}
+.recs:not(.open) .rec.more,.plots:not(.open) .dec.more{display:none}
+.rec p .rest[hidden]{display:none}
+.rec .morep{background:none;border:0;padding:0 2px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:inherit}
+.qsum{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.qsum p{font-weight:700;font-size:17px;flex:1;min-width:200px}
+.qb[hidden]{display:none}
+.legend span.scale i{margin-inline-end:-3px}
+.legend span.scale i:last-of-type{margin-inline-end:0}
+
 /* ---------- custom query ---------- */
-.qb{margin-top:24px;background:var(--cream);border:3px solid var(--ink);border-radius:var(--r);padding:18px 16px;display:grid;gap:18px}
+.qb{margin-top:14px;background:var(--cream);border:3px solid var(--ink);border-radius:var(--r);padding:18px 16px;display:grid;gap:18px}
 @media(min-width:900px){.qb{grid-template-columns:1fr 1fr;gap:20px 34px;padding:22px 26px}.qb .wide{grid-column:1/-1}}
 .qg h3{font-family:var(--disp);font-weight:700;font-size:19px;line-height:1.2}
 .qg .k{font-size:15px;color:var(--forest)}
@@ -449,6 +462,7 @@ footer img{width:100%;height:auto;border-radius:18px;display:block}
     <p class="lead">כל חלקה היא עשור, כל שורה עונה, וכל נקודה חודש, מאוקטובר (מימין) עד יוני. נקודה גדולה פירושה חודש גשום. כך רואים בבת אחת מתי הגשם הקדים, מתי איחר ומתי לא בא.</p>
     <div class="dotleg" id="dotleg"></div>
     <div class="plots" id="plots"></div>
+    <div class="fold"><button id="plotsmore" aria-expanded="false" aria-controls="plots"></button></div>
   </div>
 </section>
 
@@ -457,6 +471,7 @@ footer img{width:100%;height:auto;border-radius:18px;display:block}
     <h2>שיאים וחריגים</h2>
     <p class="lead">האירועים שבולטים בטבלה: המבול, הבצורת, הגשם שהגיע ביוני והחורף שנעלם. כל המספרים מחושבים ישירות מהמדידות.</p>
     <div class="recs" id="recs"></div>
+    <div class="fold"><button id="recsmore" aria-expanded="false" aria-controls="recs"></button></div>
   </div>
 </section>
 
@@ -475,8 +490,9 @@ footer img{width:100%;height:auto;border-radius:18px;display:block}
 <section id="hazmana" class="sec">
   <div class="wrap">
     <h2>גשם לפי הזמנה</h2>
-    <p class="lead">בוחרים חודשים, טווח עונות וסוג תרשים, והתמונה מתעדכנת מיד. הכול מחושב מאותה טבלה.</p>
-    <div class="qb" id="qb">
+    <p class="lead">תרשים לפי בחירה: חודשים, טווח עונות וסוג תרשים.</p>
+    <div class="qsum"><p id="qsumt"></p><button class="dl" id="qedit" aria-expanded="false" aria-controls="qb">שינוי הבחירה</button></div>
+    <div class="qb" id="qb" hidden>
       <div class="qg wide"><h3>אילו חודשים</h3><p class="k">אפשר לסמן כמה חודשים יחד. הערך של כל עונה הוא הסכום שלהם.</p><div class="opts" id="qmon"></div></div>
       <div class="qg"><h3>אילו עונות</h3><div class="rng"><span>מ־</span><label class="sr" for="qfrom">מעונה</label><select id="qfrom"></select><span>עד</span><label class="sr" for="qto">עד עונה</label><select id="qto"></select></div><div class="opts" id="qspan"></div></div>
       <div class="qg"><h3>סינון</h3><div class="opts" id="qflt"></div></div>
@@ -668,17 +684,22 @@ function select(y,o={}){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){select(+b.dataset.go,{scroll:true})}});
 
+function fold(box,btn,n,more,less){const B=$(box),b=$(btn);if(n<=0){b.parentNode.hidden=true;return}
+  const set=o=>{B.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?less:more(n)};set(false);
+  b.addEventListener('click',()=>{const o=!B.classList.contains('open');set(o);if(!o)B.closest('section').scrollIntoView()})}
+
 /* ---------- decade plots ---------- */
 (function(){
   const groups=new Map();D.forEach(d=>{const k=Math.floor(d.y/10)*10;(groups.get(k)||groups.set(k,[]).get(k)).push(d)});
-  let h='';
+  let h='';const keys=[...groups.keys()],lastTwo=keys[Math.max(0,keys.length-2)];
   for(const [k,arr] of groups){const full=arr.filter(d=>!d.part);const a=full.reduce((s,d)=>s+d.t,0)/full.length;
-    h+=`<div class="dec"><h3><span class="num">${arr[0].y}–${String(arr[arr.length-1].y+1).slice(2)}</span><small>ממוצע ${a.toFixed(0)} ${mm}</small></h3><div class="mh"><span></span>${M1.map((m,j)=>`<span title="${MONTHS[j]}">${m}</span>`).join('')}<span>סה״כ</span></div>`;
+    h+=`<div class="dec ${k<lastTwo?'more':''}"><h3><span class="num">${arr[0].y}–${String(arr[arr.length-1].y+1).slice(2)}</span><small>ממוצע ${a.toFixed(0)} ${mm}</small></h3><div class="mh"><span></span>${M1.map((m,j)=>`<span title="${MONTHS[j]}">${m}</span>`).join('')}<span>סה״כ</span></div>`;
     h+=arr.map(d=>`<button class="yr" data-y="${d.y}" data-go="${d.y}" aria-label="עונת ${d.lab}, ${f1(d.t)} מילימטר"><span class="y">${String(d.y).slice(2)}/${String(d.y+1).slice(2)}</span>`+
       (d.m?d.m.map((v,j)=>`<span class="c" title="${MONTHS[j]} ${calY(d,j)}: ${v==null?'אין רישום':f1(v)+' '+mm}">${v==null?'':v===0?'<i class="z"></i>':`<i class="${MREC[j].d===d?'r':''}" style="--s:${Math.max(.16,Math.sqrt(v/MMAX)).toFixed(3)}"></i>`}</span>`).join('')+`<span class="t">${f1(d.t)}</span>`
           :`<span class="only">סך עונתי בלבד: ${f1(d.t)} ${mm}</span>`)+`</button>`).join('');
     h+='</div>'}
   $('#plots').innerHTML=h;
+  fold('#plots','#plotsmore',keys.length-2,n=>`כל העשורים (עוד ${n})`,'רק שני העשורים האחרונים');
   $('#dotleg').innerHTML=[10,100,300].map(v=>{const s=Math.round(Math.sqrt(v/MMAX)*24);return `<span><i style="width:${s}px;height:${s}px"></i>${v} ${mm}</span>`}).join('')+
     `<span><i style="width:6px;height:6px;background:var(--ink);box-shadow:none;border-radius:1px;transform:rotate(45deg)"></i>חודש בלי גשם</span><span><i style="width:12px;height:12px;background:none;box-shadow:none;border:1.5px dashed var(--ink)"></i>מקום ריק: אין רישום</span><span><i style="width:12px;height:12px;background:#fff;box-shadow:0 0 0 2px var(--ink)"></i>שיא החודש</span>`;
 })();
@@ -696,8 +717,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b
     v:hb([[w.lab,w.t],[w2.lab,w2.t],['ממוצע',AVG,1]]),go:go(w)});
   // 2 wettest month
   const wm=MREC.reduce((a,b)=>b.v>a.v?b:a);
-  cards.push({c:'inkc',t:'החודש הגשום ביותר',fig:wm.v,p:`${MONTHS[wm.k]} ${calY(wm.d,wm.k)}. בחודש אחד ירדו ${Math.round(wm.v/AVG*100)}% מגשמי עונה ממוצעת שלמה, פי ${(wm.v/MAVG[wm.k]).toFixed(1)} מ${MONTHS[wm.k]} רגיל.`,
-    v:`<div class="drops"><div>${drop(wm.v,wm.v,92,'#d9b23c')}${MONTHS[wm.k]} ${calY(wm.d,wm.k)}</div><div>${drop(MAVG[wm.k],wm.v,92,'#87af73')}${MONTHS[wm.k]} ממוצע<br><span class="num">${MAVG[wm.k].toFixed(1)}</span></div></div>`,go:go(wm.d)});
+  cards.push({c:'',t:'החודש הגשום ביותר',fig:wm.v,p:`${MONTHS[wm.k]} ${calY(wm.d,wm.k)}. בחודש אחד ירדו ${Math.round(wm.v/AVG*100)}% מגשמי עונה ממוצעת שלמה, פי ${(wm.v/MAVG[wm.k]).toFixed(1)} מ${MONTHS[wm.k]} רגיל.`,
+    v:`<div class="drops"><div>${drop(wm.v,wm.v,92,'#042907')}${MONTHS[wm.k]} ${calY(wm.d,wm.k)}</div><div>${drop(MAVG[wm.k],wm.v,92,'#87af73')}${MONTHS[wm.k]} ממוצע<br><span class="num">${MAVG[wm.k].toFixed(1)}</span></div></div>`,go:go(wm.d)});
   // 3 two month deluge
   let tw=null;D.forEach(d=>{if(d.m)for(let k=0;k<8;k++){const s=(d.m[k]||0)+(d.m[k+1]||0);if(!tw||s>tw.s)tw={s,d,k}}});
   cards.push({c:'',t:'חודשיים של מבול',fig:Math.round(tw.s*10)/10,p:`${MONTHS[tw.k]} ו${MONTHS[tw.k+1]} ${calY(tw.d,tw.k)}: ${f1(tw.d.m[tw.k])} ועוד ${f1(tw.d.m[tw.k+1])} ${mm}. שני חודשים רצופים שהביאו פי ${(tw.s/AVG).toFixed(1)} מעונה ממוצעת, ואז ינואר כמעט יבש.`,
@@ -709,11 +730,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b
   // 5 dry winter
   let dw=null;D.forEach(d=>{if(!d.m||d.part)return;let run=0;for(let k=1;k<=5;k++){if(d.m[k]===0){run++;if(!dw||run>dw.n)dw={n:run,d,e:k}}else run=0}});
   const dwm=[];for(let k=dw.e-dw.n+1;k<=dw.e;k++)dwm.push(k);
-  cards.push({c:'inkc',t:'החורף שנעלם',fig:0,p:`בעונת ${dw.d.lab} נרשמו ${dw.n} חודשי חורף רצופים בלי טיפה: ${dwm.map(k=>MONTHS[k]).join(', ')}. הגשם חזר רק ב${MONTHS[dw.e+1]}, והעונה נסגרה ב־${f1(dw.d.t)} ${mm}.`,
+  cards.push({c:'',t:'החורף שנעלם',fig:0,p:`בעונת ${dw.d.lab} נרשמו ${dw.n} חודשי חורף רצופים בלי טיפה: ${dwm.map(k=>MONTHS[k]).join(', ')}. הגשם חזר רק ב${MONTHS[dw.e+1]}, והעונה נסגרה ב־${f1(dw.d.t)} ${mm}.`,
     v:spark(dw.d,dwm),go:go(dw.d)});
   // 6 June rain
   const ju=D.filter(d=>d.m&&d.m[8]>0);const jmax=ju.reduce((a,b)=>b.m[8]>a.m[8]?b:a);
-  cards.push({c:'leafc',t:'גשם ביוני',fig:ju.length,unit:'פעמים',p:`ב־${MFULL.length} עונות מלאות עם רישום חודשי, רק ב־${ju.length} נרשם גשם ביוני: ${ju.map(d=>(d.y+1)+' ('+f1(d.m[8])+')').join(', ')}. השיא: ${f1(jmax.m[8])} ${mm} ביוני ${jmax.y+1}.`,
+  cards.push({c:'',t:'גשם ביוני',fig:ju.length,unit:'פעמים',p:`ב־${MFULL.length} עונות מלאות עם רישום חודשי, רק ב־${ju.length} נרשם גשם ביוני: ${ju.map(d=>(d.y+1)+' ('+f1(d.m[8])+')').join(', ')}. השיא: ${f1(jmax.m[8])} ${mm} ביוני ${jmax.y+1}.`,
     v:`<div class="strip">${D.map(d=>`<i class="${d.m&&d.m[8]>0?'on':''}"></i>`).join('')}</div><div class="stripl"><span>${D[0].y}</span><span>${D[D.length-1].y+1}</span></div>`,go:`<div class="gos">${ju.map(d=>go(d,String(d.y+1))).join('')}</div>`});
   // 7 October record
   const oc=MREC[0];const oc100=D.filter(d=>d.m&&d.m[0]>=100);
@@ -729,7 +750,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b
   const stS=new Set(st);const other=[...runs.values()].filter(r=>r.length===st.length&&r[0]!==st[0]);
   cards.push({c:'strawc',t:'הרצף השחון הארוך',fig:st.length,unit:'עונות',p:`מ־${st[0].lab} ועד ${st[st.length-1].lab}, ${st.length} עונות רצופות מתחת לממוצע. הממוצע באותן שנים: ${(st.reduce((s,d)=>s+d.t,0)/st.length).toFixed(0)} ${mm} לעונה.${other.length?' רצפים באותו אורך, אך מעט גשומים יותר: '+other.map(r=>r[0].lab+' עד '+r[r.length-1].lab).join(', ')+'.':''}`,
     v:`<div class="strip">${D.map(d=>`<i class="${stS.has(d)?'dryon':''}"></i>`).join('')}</div><div class="stripl"><span>${D[0].y}</span><span>${D[D.length-1].y+1}</span></div>`,go:`<div class="gos">${[st,...other].map(r=>go(r[0],'מ־'+r[0].lab)).join('')}</div>`});
-  $('#recs').innerHTML=cards.map(c=>`<article class="rec ${c.c}"><h3>${c.t}</h3><div><span class="num fig">${f1(c.fig)}</span><span>${c.unit||mm}</span></div><div class="viz">${c.v}</div><p>${c.p}</p>${c.go}</article>`).join('');
+  const FIRST=['העונה הגשומה ביותר','העונות השחונות','החודש הגשום ביותר'];
+  const order=[...FIRST.map(t=>cards.find(c=>c.t===t)),...cards.filter(c=>!FIRST.includes(c.t))];
+  const para=t=>{let k=t.indexOf('. ');if(k>=0&&k<30)k=t.indexOf('. ',k+2);return k<0||k>t.length-3?t:`${t.slice(0,k+1)} <button class="morep" aria-expanded="false">עוד</button><span class="rest" hidden> ${t.slice(k+2)}</span>`};
+  $('#recs').innerHTML=order.map((c,j)=>`<article class="rec ${c.c} ${j>=FIRST.length?'more':''}"><h3>${c.t}</h3><div><span class="num fig">${f1(c.fig)}</span><span>${c.unit||mm}</span></div><div class="viz">${c.v}</div><p>${para(c.p)}</p>${c.go}</article>`).join('');
+  $('#recs').addEventListener('click',e=>{const b=e.target.closest('.morep');if(!b)return;const r=b.nextElementSibling;r.hidden=!r.hidden;b.setAttribute('aria-expanded',!r.hidden);b.textContent=r.hidden?'עוד':'פחות';if(!r.hidden)b.parentNode.appendChild(b);else b.parentNode.insertBefore(b,r)});
+  fold('#recs','#recsmore',order.length-FIRST.length,n=>`עוד ${n} שיאים`,'רק שלושת הראשונים');
   window.__stats={AVG,AVG_SHEET,wet:w.lab,wm:[wm.v,wm.d.lab],tw:[tw.s,tw.d.lab],dr:dr.map(d=>d.lab),dw:[dw.n,dw.d.lab],ju:ju.map(d=>d.lab),oc:[oc.v,oc.d.lab],sh:[sh.r,sh.d.lab],st:st.map(d=>d.lab),MAVG,MSUM,nM:MFULL.length};
 })();
 
@@ -816,6 +842,7 @@ const csv=rows=>'﻿'+rows.map(r=>r.map(v=>v==null?'':/[",\n]/.test(String(v))?'
     rows=all.filter(r=>r.d.part?keepPart&&!S.only:(!S.only||(S.only==='wet'?r.v>=avg:r.v<avg)));
     const full=rows.filter(r=>!r.d.part),nPart=rows.length-full.length;
     $('#qtitle').textContent=`${monTxt()}, ${D[S.a].lab} עד ${D[S.b].lab}`+(S.only?(S.only==='wet'?', רק מעל הממוצע':', רק מתחת לממוצע'):'');
+    $('#qsumt').textContent='מוצג עכשיו: '+[monTxt(),S.a===0&&S.b===D.length-1?'כל העונות':`${D[S.a].lab} עד ${D[S.b].lab}`,...(S.only?[S.only==='wet'?'רק מעל הממוצע':'רק מתחת לממוצע']:[]),'תרשים '+TYPES.find(t=>t[0]===S.type)[1]].join(', ')+'.';
     if(!full.length){$('#qstats').innerHTML='';$('#qleg').innerHTML='';$('#qcap').textContent='';$('#qstats').hidden=$('#qread').hidden=$('#qcsv').hidden=true;box.innerHTML='<p class="qempty">אין עונות מלאות שמתאימות לבחירה. נסו טווח רחב יותר או חודשים אחרים.</p>';return}
     $('#qstats').hidden=$('#qread').hidden=$('#qcsv').hidden=false;
     const hi=full.reduce((a,r)=>r.v>a.v?r:a),lo=full.reduce((a,r)=>r.v<a.v?r:a);
@@ -864,9 +891,9 @@ const csv=rows=>'﻿'+rows.map(r=>r.map(v=>v==null?'':/[",\n]/.test(String(v))?'
         g+=`<rect class="hit" data-j="${j}" x="${X(j)-bw/2}" y="${mt}" width="${bw}" height="${ph}" tabindex="${n<=30?0:-1}" role="button" aria-label="עונת ${r.d.lab}: ${f1(r.v)} מילימטר"/>`});
       cap=S.type==='rank'?'העונות מסודרות מימין לשמאל, מהגשומה ביותר לשחונה ביותר. המספרים למטה הם המקום בדירוג.':S.only?'מוצגות רק העונות שעברו את הסינון, ולכן יש דילוגים בציר הזמן.':'';
     }
-    leg=[...[...used].sort().map(k=>[`<i style="background:${COL[k][0]}"></i>`,COL[k][1]]),...leg];
+    if(used.size)leg.unshift([[...used].sort().map(k=>`<i style="background:${COL[k][0]}"></i>`).join(''),used.size>1?'משחונה לגשומה, ביחס לממוצע':COL[[...used][0]][1],'scale']);
     box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc($('#qtitle').textContent)}"><defs><pattern id="qhatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><rect width="2.5" height="5" fill="#87af73"/></pattern></defs>${g}</svg>`;
-    $('#qleg').innerHTML=leg.map(([i,t])=>`<span>${i}${t}</span>`).join('');
+    $('#qleg').innerHTML=leg.map(([i,t,c])=>`<span class="${c||''}">${i}${t}</span>`).join('');
     $('#qcap').textContent=cap;$('#qcap').hidden=!cap;
     read(null);
   }
@@ -887,6 +914,7 @@ const csv=rows=>'﻿'+rows.map(r=>r.map(v=>v==null?'':/[",\n]/.test(String(v))?'
   $('#qfrom').addEventListener('change',e=>{S.a=+e.target.value;if(S.a>S.b)S.b=S.a;upd()});
   $('#qto').addEventListener('change',e=>{S.b=+e.target.value;if(S.b<S.a)S.a=S.b;upd()});
   $('#qreset').addEventListener('click',()=>{S=def();upd()});
+  $('#qedit').addEventListener('click',()=>{const q=$('#qb');q.hidden=!q.hidden;$('#qedit').setAttribute('aria-expanded',!q.hidden);$('#qedit').textContent=q.hidden?'שינוי הבחירה':'סגירת הבחירה'});
   const hitOf=e=>{const h=e.target.closest&&e.target.closest('.hit');return h?+h.dataset.j:null};
   $('#qchart').addEventListener('click',e=>{const j=hitOf(e);if(j!=null)read(j)});
   $('#qchart').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const j=hitOf(e);if(j!=null)read(j)}});
