@@ -31,7 +31,7 @@
   --ease-out:cubic-bezier(.23,1,.32,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:var(--topH)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--text);font-size:1.0625rem;line-height:1.55;color:var(--ink);background:var(--paper);overflow-x:hidden}
 h1,h2,h3,p{margin:0}
 button,input,select{font:inherit;color:inherit}
@@ -1066,8 +1066,10 @@ const csv=rows=>'﻿'+rows.map(r=>r.map(v=>v==null?'':/[",\n]/.test(String(v))?'
 /* ---------- nav state ---------- */
 (function(){
   const links=[...document.querySelectorAll('.chips a')];const secs=links.map(a=>$(a.getAttribute('href')));
+  /* move only the chip row, never the page: scrollIntoView here would cut short the page's own scroll */
+  const nav=$('.chips');const centre=a=>{const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();nav.scrollBy({left:(r.left+r.width/2)-(n.left+n.width/2),behavior:'instant'})};
   const upd=()=>{const y=scrollY+innerHeight*.35;let k=-1;secs.forEach((s,j)=>{if(s.offsetTop<=y)k=j});
-    links.forEach((a,j)=>{const on=j===k;if(on&&!a.classList.contains('on'))a.scrollIntoView({block:'nearest',inline:'center'});a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});};
+    links.forEach((a,j)=>{const on=j===k;if(on&&!a.classList.contains('on'))centre(a);a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});};
   addEventListener('scroll',upd,{passive:true});upd();
 })();
 
