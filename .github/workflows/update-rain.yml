@@ -1,9 +1,10 @@
 name: update-rain
-# Daily: pull the rain records from the kibbutz site, merge, rebuild index.html and commit.
+# Hourly: pull the rain records from the kibbutz site. Only when a record is new or changed
+# does it merge, rebuild index.html and commit; otherwise the run ends without touching the repo.
 # Also runs when a page saved from a browser (.html / .mht) is added under data/inbox/.
 on:
   schedule:
-    - cron: '17 3 * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -26,7 +27,7 @@ jobs:
           else
             rc=0; python3 scripts/update.py || rc=$?
             if [ $rc -eq 3 ]; then
-              echo "::warning::The source site refused the request, so nothing was updated. Save the page from a browser into data/inbox/ instead."
+              echo "::warning::The source site refused the request or could not be reached, so nothing was updated. If this keeps happening, save the page from a browser into data/inbox/ instead."
               exit 0
             fi
             exit $rc
