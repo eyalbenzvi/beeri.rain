@@ -11,7 +11,7 @@
 - `assets/` : הפונטים (Fredoka, Assistant, רישיון OFL) וסמל הקיבוץ.
 - `scripts/xlsx_to_json.py` : אקסל ל-JSON, כולל בדיקת סכומים.
 - `scripts/update.py` : מושך את הדף היומי (או קורא קובץ שמור), ממזג ובונה. `scripts/rainlib.py` : הפענוח וכללי המיזוג.
-- `.github/workflows/update-rain.yml` : מריץ את `update.py` פעם בשעה ובכל העלאה ל-`data/inbox/`. אם אין מדידה חדשה או שונה, שום קובץ לא משתנה ואין commit.
+- `.github/workflows/update-rain.yml` : מריץ את `update.py` ארבע פעמים בשעה (GitHub מדלג על חלק מההרצות המתוזמנות, ולכן מבקשים יותר) ובכל העלאה ל-`data/inbox/`. אם אין מדידה חדשה או שונה, שום קובץ לא משתנה ואין commit.
 - `og.png` : תמונת השיתוף (1200x630), נוצרת ב-`node scripts/make_og.js`. תגיות ה-`og:` במקור מפנות אליה בכתובת `https://beeri-rain.site/og.png`. זו בקשה של שירותי השיתוף, לא של הדף עצמו.
 - `scripts/build.py` : בונה את `index.html` בשורש. **לא לערוך את index.html ביד.**
 
